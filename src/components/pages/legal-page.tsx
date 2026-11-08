@@ -12,23 +12,23 @@ export function LegalPage({ dict }: Props) {
   const todo = <span className="border border-dashed border-champagne/60 px-2 py-0.5 text-champagne">{t.todo}</span>;
   const email = <EmailLink user={SITE.email.user} domain={SITE.email.domain} className="text-champagne underline underline-offset-4" />;
 
-  const block = "border-t border-ivory/10 py-10 lg:grid lg:grid-cols-12 lg:gap-8";
-  const heading = "eyebrow text-champagne lg:col-span-3";
-  const body = "mt-5 space-y-4 leading-relaxed text-ivory/70 lg:col-span-8 lg:col-start-5 lg:mt-0";
+  const block = "border-t border-ivory/[0.08] py-8 lg:grid lg:grid-cols-12 lg:gap-8 lg:py-10";
+  const heading = "font-serif text-2xl lg:col-span-4";
+  const body = "mt-4 max-w-[65ch] space-y-4 text-lg leading-relaxed text-ivory/75 lg:col-span-7 lg:col-start-6 lg:mt-0";
 
   return (
-    <article className="mx-auto max-w-[1680px] px-5 pb-28 pt-36 sm:px-8 lg:px-12 lg:pt-44">
-      <h1 data-split className="display text-[9vw] sm:text-6xl xl:text-8xl">
+    <article className="mx-auto max-w-[1680px] px-5 pb-24 pt-32 sm:px-8 lg:px-12 lg:pb-32 lg:pt-40">
+      <h1 className="display text-5xl sm:text-6xl lg:text-7xl">
         {t.title}
       </h1>
 
-      <div className="mt-20">
+      <div className="mt-14">
         <section className={block}>
           <h2 className={heading}>{s.publisher}</h2>
           <dl className={body}>
             {s.publisherFields.map((field) => (
               <div key={field} className="flex flex-wrap gap-x-4 gap-y-1">
-                <dt className="text-ivory/45">{field} :</dt>
+                <dt className="text-ivory/60">{field} :</dt>
                 <dd>{todo}</dd>
               </div>
             ))}
@@ -56,7 +56,7 @@ export function LegalPage({ dict }: Props) {
           </div>
         </section>
 
-        <section id="privacy" className={`${block} scroll-mt-24`}>
+        <section id="privacy" className={block}>
           <h2 className={heading}>{s.privacy}</h2>
           <div className={body}>
             <p>{s.privacyText[0]}</p>

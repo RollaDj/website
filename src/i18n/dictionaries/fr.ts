@@ -6,20 +6,20 @@
 const fr = {
   meta: {
     home: {
-      title: "ROLLA — DJ × Trompette · Performance DJ live, Lyon",
+      title: "ROLLA — DJ et trompettiste à Lyon",
       description:
-        "ROLLA, DJ et trompettiste basé à Lyon. Une performance live où la musique électronique rencontre l’improvisation à la trompette : clubs, festivals, événements de marques, hôtels et événements privés, en France et à l’international.",
+        "ROLLA, DJ et trompettiste basé à Lyon : des DJ sets avec la trompette en direct pour les clubs, les événements de marque, les hôtels, les soirées privées et les mariages, en France et à l’étranger.",
     },
     weddings: {
-      title: "DJ mariage Lyon — DJ & trompette live | ROLLA",
+      title: "DJ et trompette pour votre mariage à Lyon | ROLLA",
       description:
-        "DJ de mariage à Lyon et partout en France : ROLLA accompagne votre cérémonie, votre cocktail et votre soirée, avec la trompette en live. Avis vérifiés sur Mariages.net.",
+        "DJ de mariage à Lyon et partout en France : ROLLA s’occupe de la musique de la cérémonie, du cocktail et de la soirée, avec la trompette en direct. Avis vérifiés sur Mariages.net.",
     },
     legal: {
-      title: "Mentions légales & confidentialité | ROLLA",
+      title: "Mentions légales et confidentialité | ROLLA",
       description: "Mentions légales, hébergement et politique de confidentialité du site de ROLLA.",
     },
-    ogAlt: "ROLLA — DJ × Trompette, expérience live",
+    ogAlt: "ROLLA à la trompette devant son logo DJ ROLLA",
   },
 
   a11y: {
@@ -29,7 +29,7 @@ const fr = {
     closeMenu: "Fermer",
     languageSwitch: "Read this page in English",
     newTab: "(nouvel onglet)",
-    home: "ROLLA — accueil",
+    home: "ROLLA, accueil",
   },
 
   mediaTag: {
@@ -38,102 +38,87 @@ const fr = {
   },
 
   nav: {
-    experience: "Expérience",
-    artist: "Artiste",
+    experience: "Le live",
+    artist: "Biographie",
     formats: "Formats",
-    performances: "Performances",
+    performances: "Vidéos",
     bookings: "Événements",
     contact: "Contact",
-    book: "Réserver",
+    book: "Réserver une date",
   },
 
   hero: {
-    kicker: "Lyon — France & international",
-    subtitleA: "DJ × Trompette",
-    subtitleB: "Expérience live",
-    line: "Quand la musique électronique rencontre l’improvisation live.",
-    discover: "Découvrir l’expérience",
-    book: "Réserver ROLLA",
+    title: "DJ et trompettiste, basé à Lyon",
+    line: "Des DJ sets avec la trompette en direct, pour les clubs, les marques, les soirées privées et les mariages, en France et à l’étranger.",
+    book: "Réserver une date",
+    watch: "Voir les vidéos",
   },
 
   experience: {
-    label: "L’expérience",
-    intro: "Un DJ set. Une trompette. Une seule performance.",
+    title: "Le live, en trois temps",
     hint: "Faites défiler",
     loading: "Chargement",
     chapters: [
       {
-        word: "Le rythme.",
-        text: "Le DJ set pose les fondations : house, groove et lecture du public, construits en temps réel.",
+        word: "Le set",
+        text: "ROLLA mixe house et musiques électroniques, et ajuste le set au public de la soirée.",
       },
       {
-        word: "La trompette.",
-        text: "Au-dessus des machines, la trompette improvise. Des phrases jouées en direct, jamais deux fois les mêmes.",
+        word: "La trompette",
+        text: "Il joue la trompette en direct par-dessus le set : des phrases improvisées, jamais deux fois les mêmes.",
       },
       {
-        word: "L’énergie.",
-        text: "Entre la cabine et la piste, la frontière s’efface : le live devient une expérience partagée.",
+        word: "La piste",
+        text: "La trompette quitte la cabine et descend jouer au milieu des invités.",
       },
     ],
     description:
-      "Séquence visuelle synchronisée au défilement, en trois temps : le rythme, la trompette, l’énergie.",
+      "Vidéo synchronisée au défilement : ROLLA à la trompette, en trois temps, le set, la trompette et la piste.",
   },
 
   artist: {
-    label: "L’artiste",
-    titleA: "Pas seulement DJ.",
-    titleB: "Pas seulement musicien.",
+    title: "Trompettiste de formation, DJ depuis 2012",
     bio: [
-      "Trompettiste de formation, ROLLA découvre la house music en 2006 et passe derrière les platines. Dès 2012, il joue dans les bars et clubs d’Amiens, avant de devenir résident du Carré Rouge en 2013.",
-      "Fin 2018, il fonde avec la saxophoniste Elisa un duo DJ/Sax entre électro, jazz et live. Installé à Lyon depuis 2022, il reprend sa trompette en 2025 : ses sets deviennent un dialogue en direct entre les machines et le cuivre.",
+      "ROLLA apprend la trompette avant de découvrir la house music en 2006. Il passe derrière les platines en 2012, dans les bars et les clubs d’Amiens, et devient résident du Carré Rouge en 2013.",
+      "Fin 2018, il fonde avec la saxophoniste Elisa un duo DJ et saxophone, entre électro, jazz et live. Installé à Lyon depuis 2022, il reprend la trompette en 2025 et la joue désormais en direct dans ses sets.",
     ],
-    facts: [
-      { value: "300+", label: "Concerts live" },
-      { value: "5+", label: "Pays" },
-      { value: "2012", label: "Premiers DJ sets" },
-    ],
+    record: "Plus de 300 concerts, dans plus de cinq pays.",
   },
 
   gallery: {
-    label: "En images",
-    title: "Chaque scène, une autre énergie.",
-    intro: "Sur scène, au milieu des invités ou face aux sommets : quelques moments en live, en photos.",
+    title: "Photos en live",
+    intro: "Sur scène, au milieu des invités d’un mariage et en plein air, face aux montagnes.",
     hintScroll: "Faites défiler",
     hintSwipe: "Faites glisser",
-    scrollerLabel: "Photos de ROLLA en live (défilement horizontal)",
-    endTitle: "La prochaine, à votre événement ?",
-    endCta: "Réserver ROLLA",
+    scrollerLabel: "Photos de ROLLA en live, défilement horizontal",
   },
 
   formats: {
-    label: "Formats live",
-    title: "Trois formats. Une même énergie.",
-    signature: "Format signature",
-    cta: "Parler de ce format",
+    title: "Trois formats de live",
+    cta: "Demander ce format",
     items: [
       {
         id: "dj-set",
         name: "DJ set",
-        text: "Performance DJ, house music et programmation musicale adaptée à l’événement.",
+        text: "Un DJ set house et électro, avec une sélection préparée pour votre événement.",
       },
       {
         id: "dj-trumpet",
-        name: "DJ × Trompette",
-        text: "Le format signature : un DJ set traversé d’interventions live à la trompette.",
+        name: "DJ et trompette",
+        text: "Le DJ set, avec la trompette jouée en direct par ROLLA aux moments forts de la soirée.",
       },
       {
         id: "dj-live",
-        name: "DJ × Musiciens live",
-        text: "DJ, trompette, saxophone et autres collaborations artistiques, selon le projet.",
+        name: "DJ et musiciens live",
+        text: "Le DJ set avec la trompette, le saxophone et d’autres musiciens, selon le projet.",
       },
     ] as { id: "dj-set" | "dj-trumpet" | "dj-live"; name: string; text: string }[],
   },
 
   performances: {
-    label: "Performances",
-    title: "Performances choisies.",
-    intro: "Extraits de sets et de lives. Ouvrez une vidéo en grand : le son ne s’active que si vous le décidez.",
-    play: "Voir la vidéo",
+    title: "Vidéos de concerts",
+    intro: "Extraits filmés en club, au milieu du public et sur scène. Le son ne démarre que si vous l’activez.",
+    play: "Lire la vidéo",
     soundOn: "Activer le son",
     soundOff: "Couper le son",
     close: "Fermer la vidéo",
@@ -141,43 +126,38 @@ const fr = {
   },
 
   trusted: {
-    label: "Trusted by",
-    title: "Ils m’ont fait confiance.",
-    text: "Clubs, hôtels, marques et lieux qui ont accueilli ROLLA.",
+    title: "Clubs, hôtels et marques qui ont accueilli ROLLA",
   },
 
   bookings: {
-    label: "Événements & réservations",
-    title: "Une scène, une expérience sur mesure.",
-    cta: "Réserver",
+    title: "Clubs, marques et soirées privées",
     items: [
       {
         id: "club",
-        name: "Clubs & Festivals",
-        text: "Des sets pensés pour la piste, avec la trompette en live pour faire basculer la nuit.",
+        name: "Clubs et festivals",
+        text: "Des sets pour la piste, avec la trompette en direct sur les moments forts de la nuit.",
       },
       {
         id: "corporate",
-        name: "Événements de marques & luxe",
-        text: "Lancements, galas, soirées en hôtel ou en rooftop : une présence élégante, calibrée pour votre public.",
+        name: "Marques et hôtels",
+        text: "Lancements, galas, soirées en hôtel ou en rooftop, avec une sélection adaptée à vos invités.",
       },
       {
         id: "private",
-        name: "Événements privés",
-        text: "Anniversaires, soirées privées, célébrations : une programmation construite avec vous, du premier verre au dernier titre.",
+        name: "Soirées privées",
+        text: "Anniversaires et fêtes privées, avec une programmation préparée avec vous.",
       },
     ] as { id: "club" | "corporate" | "private"; name: string; text: string }[],
     weddings: {
       label: "Mariages",
-      text: "ROLLA accompagne aussi des mariages : cérémonie, cocktail et soirée, avec la trompette en live.",
-      link: "Découvrir l’offre mariage",
+      text: "ROLLA joue aussi aux mariages : cérémonie, cocktail et soirée, avec la trompette en direct.",
+      link: "Voir l’offre mariage",
     },
   },
 
   contact: {
-    label: "Contact",
-    title: "Créons une expérience.",
-    text: "Club, festival, événement de marque ou célébration privée : décrivez votre projet, sa date, son lieu et l’ambiance que vous imaginez.",
+    title: "Demande de réservation",
+    text: "Indiquez le type d’événement, la date et le lieu. ROLLA vous répond par e-mail.",
     direct: "Ou écrivez directement à",
     follow: "Suivre ROLLA",
   },
@@ -227,8 +207,8 @@ const fr = {
   },
 
   footer: {
-    tagline: "DJ × Trompette — Expérience live",
-    basedIn: "Basé à Lyon — France & international",
+    tagline: "DJ et trompettiste, basé à Lyon",
+    basedIn: "Concerts en France et à l’étranger",
     rights: "Tous droits réservés",
     legal: "Mentions légales",
     backToTop: "Haut de page",
@@ -238,38 +218,38 @@ const fr = {
   },
 
   weddings: {
-    kicker: "Mariages",
-    title: "Votre mariage, en live.",
+    title: "DJ et trompette pour votre mariage, à Lyon et en France",
     intro:
-      "De la cérémonie à la dernière danse, ROLLA accompagne votre mariage à Lyon et partout en France : un DJ set construit avec vous, et la trompette en live pour les moments qui comptent.",
-    momentsTitle: "Le déroulé",
+      "ROLLA s’occupe de la musique de la cérémonie, du cocktail et de la soirée, avec la trompette en direct aux moments que vous choisissez.",
+    book: "Demander votre date",
+    momentsTitle: "Le déroulé de la journée",
     moments: [
       {
         name: "Cérémonie",
-        text: "Sonorisation de la cérémonie laïque et musiques des moments clés, préparées avec vous en amont.",
+        text: "Sonorisation de la cérémonie laïque et musiques des moments clés, préparées avec vous.",
       },
       {
         name: "Cocktail",
-        text: "Une ambiance live élégante pour accueillir vos invités : trompette, ou duo avec saxophone.",
+        text: "La trompette en direct pour accueillir vos invités, ou le duo avec saxophone.",
       },
       {
         name: "Soirée",
-        text: "Un DJ set construit autour de vos envies, porté par la trompette en live jusqu’au bout de la nuit.",
+        text: "Un DJ set construit avec vous, avec la trompette en direct jusqu’à la fin de la soirée.",
       },
     ],
-    photosTitle: "Mariages en images",
-    formatsTitle: "Les formules",
+    photosTitle: "Photos de mariages",
+    formatsTitle: "Trois formules",
     formats: [
-      { name: "DJ", text: "Programmation sur mesure et DJ set pour la soirée." },
-      { name: "DJ × Trompette", text: "Le DJ set et les interventions live à la trompette." },
-      { name: "DJ × Saxophone", text: "En duo avec la saxophoniste Elisa, pour un live à deux voix." },
+      { name: "DJ", text: "Une programmation sur mesure et le DJ set de la soirée." },
+      { name: "DJ et trompette", text: "Le DJ set, avec la trompette en direct aux moments forts." },
+      { name: "DJ et saxophone", text: "En duo avec la saxophoniste Elisa, pour un live à deux voix." },
     ],
-    reviewsTitle: "Ils l’ont vécu",
+    reviewsTitle: "Avis de mariés",
     reviewsSource: "Avis vérifiés publiés sur",
     weddingOn: "Mariage du",
     originalLanguage: "",
-    ctaTitle: "Parlons de votre date.",
-    ctaText: "Indiquez la date et le lieu de votre mariage : ROLLA vous répond avec une proposition adaptée.",
+    ctaTitle: "Demande pour votre mariage",
+    ctaText: "Indiquez la date et le lieu de votre mariage. ROLLA vous répond avec une proposition.",
     back: "Retour à l’accueil",
   },
 
@@ -298,8 +278,7 @@ const fr = {
   },
 
   notFound: {
-    kicker: "Erreur 404",
-    title: "Page introuvable.",
+    title: "Page introuvable",
     text: "Cette page n’existe pas, ou plus.",
     cta: "Retour à l’accueil",
   },

@@ -4,20 +4,20 @@ import type { Dictionary } from "./fr";
 const en: Dictionary = {
   meta: {
     home: {
-      title: "ROLLA — DJ × Trumpet · Live DJ performance, Lyon, France",
+      title: "ROLLA — DJ and trumpet player in Lyon",
       description:
-        "ROLLA is a DJ and trumpet player based in Lyon, France. A live performance where electronic music meets trumpet improvisation: clubs, festivals, brand events, hotels and private events, in France and worldwide.",
+        "ROLLA, a DJ and trumpet player based in Lyon: DJ sets with live trumpet for clubs, brand events, hotels, private parties and weddings, in France and abroad.",
     },
     weddings: {
-      title: "Wedding DJ in Lyon & France — DJ with live trumpet | ROLLA",
+      title: "DJ and live trumpet for your wedding in Lyon | ROLLA",
       description:
-        "Wedding DJ in Lyon and across France: ROLLA accompanies your ceremony, cocktail hour and party, with live trumpet. Verified reviews on Mariages.net.",
+        "Wedding DJ in Lyon and across France: ROLLA handles the music for your ceremony, cocktail hour and party, with live trumpet. Verified reviews on Mariages.net.",
     },
     legal: {
-      title: "Legal notice & privacy | ROLLA",
-      description: "Legal notice, hosting information and privacy policy of the ROLLA website.",
+      title: "Legal notice and privacy | ROLLA",
+      description: "Legal notice, hosting and privacy policy of ROLLA’s website.",
     },
-    ogAlt: "ROLLA — DJ × Trumpet, live experience",
+    ogAlt: "ROLLA playing the trumpet in front of his DJ ROLLA logo",
   },
 
   a11y: {
@@ -26,8 +26,8 @@ const en: Dictionary = {
     openMenu: "Menu",
     closeMenu: "Close",
     languageSwitch: "Lire cette page en français",
-    newTab: "(opens in a new tab)",
-    home: "ROLLA — home",
+    newTab: "(new tab)",
+    home: "ROLLA, home",
   },
 
   mediaTag: {
@@ -36,145 +36,126 @@ const en: Dictionary = {
   },
 
   nav: {
-    experience: "Experience",
-    artist: "Artist",
+    experience: "The live set",
+    artist: "Biography",
     formats: "Formats",
-    performances: "Performances",
+    performances: "Videos",
     bookings: "Events",
     contact: "Contact",
-    book: "Book",
+    book: "Book a date",
   },
 
   hero: {
-    kicker: "Lyon — France & worldwide",
-    subtitleA: "DJ × Trumpet",
-    subtitleB: "Live experience",
-    line: "Where electronic music meets live improvisation.",
-    discover: "Discover the experience",
-    book: "Book ROLLA",
+    title: "DJ and trumpet player, based in Lyon",
+    line: "DJ sets with live trumpet for clubs, brands, private parties and weddings, in France and abroad.",
+    book: "Book a date",
+    watch: "Watch the videos",
   },
 
   experience: {
-    label: "The experience",
-    intro: "One DJ set. One trumpet. One performance.",
+    title: "The live set, in three parts",
     hint: "Keep scrolling",
     loading: "Loading",
     chapters: [
       {
-        word: "The rhythm.",
-        text: "The DJ set lays the foundation: house, groove and a constant reading of the crowd, built in real time.",
+        word: "The set",
+        text: "ROLLA mixes house and electronic music, and shapes the set around the crowd of the night.",
       },
       {
-        word: "The trumpet.",
-        text: "Above the machines, the trumpet improvises. Lines played live, never the same way twice.",
+        word: "The trumpet",
+        text: "He plays live trumpet over the set: improvised phrases, never the same twice.",
       },
       {
-        word: "The energy.",
-        text: "Between the booth and the dancefloor, the line disappears: the live set becomes a shared experience.",
+        word: "The floor",
+        text: "The trumpet leaves the booth and goes down to play among the guests.",
       },
     ],
-    description: "Scroll-driven visual sequence in three parts: the rhythm, the trumpet, the energy.",
+    description:
+      "Scroll-synced video: ROLLA on the trumpet, in three parts, the set, the trumpet and the floor.",
   },
 
   artist: {
-    label: "The artist",
-    titleA: "Not just a DJ.",
-    titleB: "Not just a musician.",
+    title: "A trained trumpet player, a DJ since 2012",
     bio: [
-      "A trumpeter by training, ROLLA discovered house music in 2006 and stepped behind the decks. From 2012 he played the bars and clubs of Amiens, before becoming a resident at Carré Rouge in 2013.",
-      "In late 2018 he formed a DJ/Sax duo with saxophonist Elisa, between electro, jazz and live music. Based in Lyon since 2022, he picked his trumpet back up in 2025: his sets became a live dialogue between machines and brass.",
+      "ROLLA learned the trumpet before discovering house music in 2006. He started DJing in 2012, in bars and clubs in Amiens, and became a resident at Le Carré Rouge in 2013.",
+      "In late 2018 he formed a DJ and saxophone duo with saxophonist Elisa, mixing electronic music, jazz and live playing. Based in Lyon since 2022, he picked the trumpet back up in 2025 and now plays it live in his sets.",
     ],
-    facts: [
-      { value: "300+", label: "Live shows" },
-      { value: "5+", label: "Countries" },
-      { value: "2012", label: "First DJ sets" },
-    ],
+    record: "More than 300 shows, in more than five countries.",
   },
 
   gallery: {
-    label: "In pictures",
-    title: "Every stage, a different energy.",
-    intro: "On stage, among the guests or facing the peaks: a few live moments, in pictures.",
+    title: "Live photos",
+    intro: "On stage, among wedding guests and outdoors, facing the mountains.",
     hintScroll: "Keep scrolling",
     hintSwipe: "Swipe",
-    scrollerLabel: "Photos of ROLLA live (horizontal scroll)",
-    endTitle: "The next one, at your event?",
-    endCta: "Book ROLLA",
+    scrollerLabel: "Photos of ROLLA live, horizontal scroll",
   },
 
   formats: {
-    label: "Live formats",
-    title: "Three formats. One energy.",
-    signature: "Signature format",
-    cta: "Ask about this format",
+    title: "Three live formats",
+    cta: "Ask for this format",
     items: [
       {
         id: "dj-set",
         name: "DJ set",
-        text: "DJ performance, house music and a musical programme tailored to the event.",
+        text: "A house and electronic DJ set, with a selection prepared for your event.",
       },
       {
         id: "dj-trumpet",
-        name: "DJ × Trumpet",
-        text: "The signature format: a DJ set woven with live trumpet improvisations.",
+        name: "DJ and trumpet",
+        text: "The DJ set, with ROLLA playing live trumpet at the high points of the night.",
       },
       {
         id: "dj-live",
-        name: "DJ × Live musicians",
-        text: "DJ, trumpet, saxophone and other artistic collaborations, depending on the project.",
+        name: "DJ and live musicians",
+        text: "The DJ set with trumpet, saxophone and other musicians, depending on the project.",
       },
-    ],
+    ] as { id: "dj-set" | "dj-trumpet" | "dj-live"; name: string; text: string }[],
   },
 
   performances: {
-    label: "Performances",
-    title: "Selected performances.",
-    intro: "Excerpts from sets and live shows. Open a video full screen: sound only plays if you choose to turn it on.",
-    play: "Watch video",
+    title: "Show videos",
+    intro: "Clips filmed in a club, among the crowd and on stage. Sound only starts if you turn it on.",
+    play: "Play the video",
     soundOn: "Turn sound on",
     soundOff: "Mute",
-    close: "Close video",
+    close: "Close the video",
     upcoming: "Video coming soon",
   },
 
   trusted: {
-    label: "Trusted by",
-    title: "Trusted by.",
-    text: "Clubs, hotels, brands and venues that have hosted ROLLA.",
+    title: "Clubs, hotels and brands that have booked ROLLA",
   },
 
   bookings: {
-    label: "Events & bookings",
-    title: "Every stage, a tailored experience.",
-    cta: "Book",
+    title: "Clubs, brands and private parties",
     items: [
       {
         id: "club",
-        name: "Clubs & Festivals",
-        text: "Sets built for the dancefloor, with live trumpet to tip the night over.",
+        name: "Clubs and festivals",
+        text: "Sets built for the dance floor, with live trumpet at the high points of the night.",
       },
       {
         id: "corporate",
-        name: "Corporate & Luxury Events",
-        text: "Launches, galas, hotel and rooftop evenings: an elegant presence, tuned to your audience.",
+        name: "Brands and hotels",
+        text: "Launches, galas, hotel and rooftop parties, with a selection that suits your guests.",
       },
       {
         id: "private",
-        name: "Private Events",
-        text: "Birthdays, private parties, celebrations: a musical programme built with you, from the first drink to the last track.",
+        name: "Private parties",
+        text: "Birthdays and private celebrations, with a selection prepared with you.",
       },
-    ],
+    ] as { id: "club" | "corporate" | "private"; name: string; text: string }[],
     weddings: {
       label: "Weddings",
-      text: "ROLLA also plays a selection of weddings: ceremony, cocktail hour and party, with live trumpet.",
-      link: "Discover the wedding offer",
+      text: "ROLLA also plays weddings: ceremony, cocktail hour and party, with live trumpet.",
+      link: "See the wedding offer",
     },
   },
 
   contact: {
-    label: "Contact",
-    title: "Let’s create an experience.",
-    text: "Club, festival, brand event or private celebration: tell us about your project, its date, its venue and the atmosphere you have in mind.",
+    title: "Booking request",
+    text: "Tell us the type of event, the date and the venue. ROLLA replies by email.",
     direct: "Or write directly to",
     follow: "Follow ROLLA",
   },
@@ -224,8 +205,8 @@ const en: Dictionary = {
   },
 
   footer: {
-    tagline: "DJ × Trumpet — Live experience",
-    basedIn: "Based in Lyon — France & worldwide",
+    tagline: "DJ and trumpet player, based in Lyon",
+    basedIn: "Shows in France and abroad",
     rights: "All rights reserved",
     legal: "Legal notice",
     backToTop: "Back to top",
@@ -235,38 +216,38 @@ const en: Dictionary = {
   },
 
   weddings: {
-    kicker: "Weddings",
-    title: "Your wedding, live.",
+    title: "DJ and live trumpet for your wedding, in Lyon and across France",
     intro:
-      "From the ceremony to the last dance, ROLLA accompanies your wedding in Lyon and across France: a DJ set built with you, and live trumpet for the moments that matter.",
-    momentsTitle: "The day",
+      "ROLLA handles the music for your ceremony, cocktail hour and party, with live trumpet at the moments you choose.",
+    book: "Ask about your date",
+    momentsTitle: "How the day runs",
     moments: [
       {
         name: "Ceremony",
-        text: "Sound for your secular ceremony and music for the key moments, prepared together beforehand.",
+        text: "Sound for your secular ceremony and music for the key moments, prepared with you.",
       },
       {
         name: "Cocktail hour",
-        text: "An elegant live atmosphere to welcome your guests: trumpet, or a duo with saxophone.",
+        text: "Live trumpet to welcome your guests, or the duo with saxophone.",
       },
       {
         name: "Party",
-        text: "A DJ set built around your wishes, lifted by live trumpet until the end of the night.",
+        text: "A DJ set built with you, with live trumpet until the end of the night.",
       },
     ],
-    photosTitle: "Weddings in pictures",
-    formatsTitle: "Formats",
+    photosTitle: "Wedding photos",
+    formatsTitle: "Three formats",
     formats: [
-      { name: "DJ", text: "Tailored programming and a DJ set for the party." },
-      { name: "DJ × Trumpet", text: "The DJ set with live trumpet improvisations." },
-      { name: "DJ × Saxophone", text: "As a duo with saxophonist Elisa, for a two-voice live set." },
+      { name: "DJ", text: "Tailored programming and the DJ set for the party." },
+      { name: "DJ and trumpet", text: "The DJ set, with live trumpet at the high points." },
+      { name: "DJ and saxophone", text: "As a duo with saxophonist Elisa, for a two-voice live set." },
     ],
-    reviewsTitle: "In their words",
+    reviewsTitle: "Reviews from couples",
     reviewsSource: "Verified reviews published on",
     weddingOn: "Wedding on",
     originalLanguage: "Reviews are shown in their original language.",
-    ctaTitle: "Let’s talk about your date.",
-    ctaText: "Tell us the date and venue of your wedding: ROLLA will reply with a tailored proposal.",
+    ctaTitle: "Request for your wedding",
+    ctaText: "Tell us the date and venue of your wedding. ROLLA will reply with a proposal.",
     back: "Back to home",
   },
 
@@ -295,8 +276,7 @@ const en: Dictionary = {
   },
 
   notFound: {
-    kicker: "Error 404",
-    title: "Page not found.",
+    title: "Page not found",
     text: "This page doesn’t exist, or no longer does.",
     cta: "Back to home",
   },

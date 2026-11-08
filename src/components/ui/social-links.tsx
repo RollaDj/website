@@ -30,7 +30,7 @@ export function SocialLinks({ newTabLabel, className = "", withLabels = true }: 
             target="_blank"
             rel="noopener noreferrer"
             aria-label={withLabels ? undefined : `${social.label} ${newTabLabel}`}
-            className="eyebrow group inline-flex items-center gap-2.5 text-ivory/65 transition-colors duration-300 hover:text-champagne"
+            className="label group inline-flex min-h-11 items-center gap-2.5 text-ivory/75 transition-colors duration-150 hover:text-ivory"
           >
             <svg
               viewBox="0 0 24 24"

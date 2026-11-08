@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
 import Link from "next/link";
 
+import { fontVariables } from "./fonts";
 import "./globals.css";
-
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 
 export const metadata: Metadata = {
   title: "404 — ROLLA",
@@ -14,22 +12,28 @@ export const metadata: Metadata = {
 /** 404 pour toute URL hors /fr et /en (bilingue). */
 export default function GlobalNotFound() {
   return (
-    <html lang="fr" className={archivo.variable}>
+    <html lang="fr" className={fontVariables}>
       <body className="bg-noir text-ivory antialiased">
-        <main className="flex min-h-svh flex-col items-start justify-end gap-6 px-5 pb-16 sm:px-8 lg:px-12">
-          <p className="eyebrow text-champagne">Erreur 404 — Error 404</p>
-          <h1 className="display text-[9.4vw] leading-[0.85] lg:text-[8vw]">Page introuvable.</h1>
-          <p lang="en" className="display text-3xl text-ivory/45">
-            Page not found.
-          </p>
-          <nav className="mt-6 flex gap-3">
-            <Link href="/fr" className="eyebrow bg-ivory px-6 py-4 text-noir hover:bg-champagne">
-              Accueil
-            </Link>
-            <Link href="/en" lang="en" className="eyebrow border border-ivory/30 px-6 py-4 hover:border-champagne">
-              Home
-            </Link>
-          </nav>
+        <main className="flex min-h-svh flex-col justify-center px-5 sm:px-8 lg:px-12">
+          <div className="mx-auto w-full max-w-[1680px]">
+            <h1 className="display text-5xl sm:text-7xl">Page introuvable</h1>
+            <p lang="en" className="display mt-3 text-3xl text-ivory/50 sm:text-4xl">
+              Page not found
+            </p>
+            <p className="mt-8 text-ivory/70">Erreur 404 · Error 404</p>
+            <nav className="mt-10 flex flex-wrap gap-3">
+              <Link href="/fr" className="label pressable inline-flex h-12 items-center bg-ivory px-6 text-noir hover:bg-champagne">
+                Retour à l’accueil
+              </Link>
+              <Link
+                href="/en"
+                lang="en"
+                className="label pressable inline-flex h-12 items-center border border-ivory/25 px-6 hover:border-ivory/60"
+              >
+                Back to home
+              </Link>
+            </nav>
+          </div>
         </main>
       </body>
     </html>

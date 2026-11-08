@@ -24,7 +24,7 @@ export function LanguageSwitcher({ locale, alternates, label, className = "" }: 
   };
 
   return (
-    <div className={`eyebrow flex items-center gap-1.5 ${className}`}>
+    <div className={`label flex items-center gap-1.5 ${className}`}>
       {locales.map((l, i) => (
         <span key={l} className="flex items-center gap-1.5">
           {i > 0 && (
@@ -43,7 +43,7 @@ export function LanguageSwitcher({ locale, alternates, label, className = "" }: 
               lang={l}
               aria-label={label}
               onClick={(e) => onSwitch(e, l)}
-              className="text-ivory/45 transition-colors duration-300 hover:text-champagne"
+              className="inline-flex min-h-11 items-center text-ivory/50 transition-colors duration-150 hover:text-ivory"
             >
               {l.toUpperCase()}
             </a>

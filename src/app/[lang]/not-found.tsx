@@ -10,16 +10,17 @@ export default async function NotFound() {
   const dict = await getDictionary(locale);
 
   return (
-    <main className="flex min-h-svh flex-col items-start justify-end px-5 pb-16 sm:px-8 lg:px-12">
-      <p className="eyebrow text-champagne">{dict.notFound.kicker}</p>
-      <h1 className="display mt-6 text-[9.4vw] leading-[0.85] lg:text-[8vw]">{dict.notFound.title}</h1>
-      <p className="mt-6 text-ivory/65">{dict.notFound.text}</p>
-      <a
-        href={pathFor("home", locale)}
-        className="eyebrow mt-12 bg-ivory px-7 py-4 text-noir transition-colors duration-500 hover:bg-champagne"
-      >
-        {dict.notFound.cta} →
-      </a>
+    <main className="flex min-h-svh flex-col justify-center px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-[1680px]">
+        <h1 className="display text-5xl sm:text-7xl">{dict.notFound.title}</h1>
+        <p className="mt-6 text-lg text-ivory/75">{dict.notFound.text}</p>
+        <a
+          href={pathFor("home", locale)}
+          className="label pressable mt-10 inline-flex h-12 items-center bg-ivory px-6 text-noir hover:bg-champagne"
+        >
+          {dict.notFound.cta}
+        </a>
+      </div>
     </main>
   );
 }

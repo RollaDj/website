@@ -8,7 +8,6 @@ import { pathFor, type PageKey } from "@/i18n/routes";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 import { LanguageSwitcher } from "./language-switcher";
-import { getLenis } from "./smooth-scroll";
 
 type Props = {
   locale: Locale;
@@ -60,13 +59,10 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
   // Menu plein écran : défilement suspendu, fermeture par Échap.
   useEffect(() => {
     if (!open) return;
-    const lenis = getLenis();
-    lenis?.stop();
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => {
-      lenis?.start();
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
@@ -76,11 +72,13 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
     () => {
       if (!open || !menuRef.current) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      // Ouverture : fondu et montée de quelques pixels, léger décalage.
       gsap.from(menuRef.current.querySelectorAll("[data-menu-item]"), {
-        yPercent: 110,
-        duration: 1.1,
-        stagger: 0.06,
-        ease: "expo.out",
+        opacity: 0,
+        y: 8,
+        duration: 0.32,
+        stagger: 0.04,
+        ease: "power3.out",
       });
     },
     { dependencies: [open], scope: menuRef },
@@ -88,32 +86,32 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-700 ease-[var(--ease-expo)] ${
+      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-[var(--ease-out)] ${
         hidden && !open ? "-translate-y-full" : "translate-y-0"
       }`}
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-noir/75 backdrop-blur-md transition-opacity duration-700 ${
+        className={`absolute inset-0 border-b border-ivory/[0.08] bg-noir transition-opacity duration-300 ${
           scrolled ? "opacity-100" : "opacity-0"
         }`}
       />
-      <div className="relative flex h-16 items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-12">
+      <div className="relative mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px] lg:px-12">
         <a
           href={page === "home" ? "#top" : pathFor("home", locale)}
           aria-label={a11y.home}
-          className="display text-xl tracking-[0.08em] text-ivory transition-colors hover:text-champagne lg:text-2xl"
+          className="inline-flex min-h-11 items-center font-serif text-xl tracking-[0.28em] text-ivory transition-colors duration-150 hover:text-champagne"
         >
           ROLLA
         </a>
 
         <nav aria-label={a11y.mainNav} className="hidden xl:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-8">
             {links.map((link) => (
               <li key={link.id}>
                 <a
                   href={href(link.id)}
-                  className="eyebrow link-underline pb-1 text-ivory/70 transition-colors duration-300 hover:text-ivory"
+                  className="label link-underline py-1 text-ivory/70 transition-colors duration-150 hover:text-ivory"
                 >
                   {link.label}
                 </a>
@@ -122,11 +120,11 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-5 sm:gap-8">
+        <div className="flex items-center gap-5 sm:gap-6">
           <LanguageSwitcher locale={locale} alternates={alternates} label={a11y.languageSwitch} />
           <a
             href={href("contact")}
-            className="eyebrow hidden border border-ivory/30 px-5 py-2.5 text-ivory transition-colors duration-500 hover:border-champagne hover:bg-champagne hover:text-noir sm:inline-block"
+            className="label pressable hidden h-10 items-center border border-ivory/25 px-4 text-ivory hover:border-ivory/60 sm:inline-flex"
           >
             {nav.book}
           </a>
@@ -135,12 +133,12 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
             onClick={() => setOpen(true)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="eyebrow flex h-10 items-center gap-3 text-ivory xl:hidden"
+            className="label pressable flex h-11 items-center gap-3 text-ivory xl:hidden"
           >
             {a11y.openMenu}
-            <span aria-hidden="true" className="flex w-6 flex-col gap-[6px]">
+            <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
               <span className="h-px w-full bg-ivory" />
-              <span className="h-px w-2/3 self-end bg-ivory" />
+              <span className="h-px w-full bg-ivory" />
             </span>
           </button>
         </div>
@@ -156,39 +154,38 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
           className="fixed inset-0 z-50 flex flex-col bg-noir px-5 sm:px-8 xl:hidden"
         >
           <div className="flex h-16 items-center justify-between">
-            <span className="display text-xl tracking-[0.08em]">ROLLA</span>
+            <span className="font-serif text-xl tracking-[0.28em]">ROLLA</span>
             <button
               type="button"
               autoFocus
               onClick={() => setOpen(false)}
-              className="eyebrow flex h-10 items-center text-ivory/70 hover:text-ivory"
+              className="label pressable flex h-11 items-center text-ivory/70 hover:text-ivory"
             >
               {a11y.closeMenu}
             </button>
           </div>
           <nav aria-label={a11y.mainNav} className="flex flex-1 flex-col justify-center">
-            <ol className="space-y-2">
-              {[...links, { id: "contact", label: nav.contact }].map((link, i) => (
-                <li key={link.id} className="overflow-hidden">
+            <ul className="space-y-1">
+              {[...links, { id: "contact", label: nav.contact }].map((link) => (
+                <li key={link.id}>
                   <a
                     data-menu-item
                     href={href(link.id)}
                     onClick={() => setOpen(false)}
-                    className="display flex items-baseline gap-4 py-1 text-[7.2vw] text-ivory transition-colors hover:text-champagne sm:text-5xl"
+                    className="display block py-2 text-4xl text-ivory transition-colors duration-150 hover:text-champagne sm:text-5xl"
                   >
-                    <span className="eyebrow w-6 text-champagne tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     {link.label}
                   </a>
                 </li>
               ))}
-            </ol>
+            </ul>
           </nav>
-          <div className="flex items-center justify-between border-t border-ivory/10 py-6">
+          <div className="flex items-center justify-between border-t border-ivory/[0.08] py-5">
             <LanguageSwitcher locale={locale} alternates={alternates} label={a11y.languageSwitch} />
             <a
               href={href("contact")}
               onClick={() => setOpen(false)}
-              className="eyebrow bg-ivory px-5 py-3 text-noir"
+              className="label pressable inline-flex h-12 items-center bg-ivory px-5 text-noir"
             >
               {nav.book}
             </a>

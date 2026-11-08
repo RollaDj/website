@@ -26,10 +26,10 @@ const SCROLL_LENGTH = 4;
 type Mode = "video" | "frames";
 
 /**
- * THE EXPERIENCE — séquence synchronisée au défilement.
- * La progression du scroll pilote l'image affichée ; les mots RHYTHM /
- * TRUMPET / ENERGY apparaissent à des instants précis (experienceMedia.cues), puis
- * le cadre se referme pour laisser place à la section suivante.
+ * LE LIVE — séquence synchronisée au défilement (le « moment » de la page).
+ * La progression du scroll pilote l'image affichée ; les trois temps (le set,
+ * la trompette, la piste) apparaissent à des instants précis
+ * (experienceMedia.cues), puis le cadre se referme sur la section suivante.
  */
 export function Experience(props: Props) {
   const reduced = useMediaQuery(REDUCED_MOTION);
@@ -248,15 +248,6 @@ function ScrollExperience({ copy, tags, mode }: Props & { mode: Mode }) {
       aria-labelledby="experience-title"
       className="relative h-svh overflow-hidden bg-noir"
     >
-      {/* Ambiance (écran large) : image de la séquence, très floutée */}
-      {PORTRAIT && (
-        <div aria-hidden="true" className="absolute inset-0 hidden wide:block">
-          {/* eslint-disable-next-line @next/next/no-img-element -- fond décoratif flouté */}
-          <img src={media.still} alt="" className="h-full w-full scale-110 object-cover opacity-25 blur-3xl" />
-          <div className="absolute inset-0 bg-gradient-to-r from-noir via-noir/85 to-noir/40" />
-        </div>
-      )}
-
       {/* Média synchronisé (proportions d'origine) */}
       <div data-exp-frame className={`absolute inset-0 [clip-path:inset(0%_0%_0%_0%)] ${FRAME}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- image d'attente plein écran */}
@@ -291,15 +282,14 @@ function ScrollExperience({ copy, tags, mode }: Props & { mode: Mode }) {
           PORTRAIT ? `wide:items-start wide:pl-12 wide:text-left ${BESIDE_FRAME}` : ""
         }`}
       >
-        <h2 id="experience-title" className="eyebrow text-champagne">
-          {copy.label}
+        <h2 id="experience-title" className="display max-w-3xl text-[10vw] sm:text-6xl lg:text-7xl">
+          {copy.title}
         </h2>
-        <p className="display mt-6 max-w-4xl text-[8vw] text-balance sm:text-5xl lg:text-6xl xl:text-7xl">{copy.intro}</p>
-        <p className="eyebrow mt-10 flex items-center gap-3 text-ivory/50" aria-hidden="true">
-          <span className="relative block h-8 w-px overflow-hidden bg-ivory/20">
-            <span className="absolute inset-x-0 top-0 h-1/2 animate-scroll-cue bg-champagne" />
-          </span>
+        <p className="label mt-8 flex items-center gap-2.5 text-ivory/60" aria-hidden="true">
           {copy.hint}
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 3v10M4 9l4 4 4-4" />
+          </svg>
         </p>
       </div>
 
@@ -313,18 +303,15 @@ function ScrollExperience({ copy, tags, mode }: Props & { mode: Mode }) {
         <div className="grid w-full">
           {copy.chapters.map((chapter, i) => (
             <div key={chapter.word} data-chapter className="invisible [grid-area:1/1]">
-              <p className="eyebrow mb-6 text-champagne">
-                {String(i + 1).padStart(2, "0")} / {String(copy.chapters.length).padStart(2, "0")}
-              </p>
               <p
                 data-word
-                className={`display text-[10.6vw] leading-[0.84] tracking-[-0.03em] ${
-                  PORTRAIT ? "wide:text-[calc((100vw-var(--frame-w)-var(--frame-right)-6rem)/8.6)]" : ""
+                className={`display text-[15vw] leading-[0.98] tracking-[-0.025em] sm:text-[12vw] ${i === 1 ? "text-champagne" : ""} ${
+                  PORTRAIT ? "wide:text-[calc((100vw-var(--frame-w)-var(--frame-right)-6rem)/5.6)]" : ""
                 }`}
               >
                 {chapter.word}
               </p>
-              <p data-text className="mt-8 max-w-md text-base leading-relaxed text-ivory/80 sm:text-lg lg:ml-[0.3vw]">
+              <p data-text className="mt-6 max-w-md text-lg leading-relaxed text-ivory/80">
                 {chapter.text}
               </p>
             </div>
@@ -338,7 +325,7 @@ function ScrollExperience({ copy, tags, mode }: Props & { mode: Mode }) {
           <p
             ref={loaderRef}
             aria-hidden="true"
-            className="eyebrow text-ivory/50 transition-opacity duration-700 data-[done=true]:opacity-0"
+            className="label text-ivory/55 transition-opacity duration-300 data-[done=true]:opacity-0"
           >
             {copy.loading}
           </p>
@@ -350,7 +337,7 @@ function ScrollExperience({ copy, tags, mode }: Props & { mode: Mode }) {
               <span className="block h-px bg-ivory/15">
                 <span data-segment className="block h-full origin-left scale-x-0 bg-champagne" />
               </span>
-              <span className="eyebrow mt-3 block truncate text-[0.625rem] text-ivory/45">{chapter.word}</span>
+              <span className="mt-2.5 block truncate text-sm text-ivory/55">{chapter.word}</span>
             </li>
           ))}
         </ol>
@@ -375,16 +362,15 @@ function ScrollExperience({ copy, tags, mode }: Props & { mode: Mode }) {
 function StaticExperience({ copy, tags }: Props) {
   return (
     <section id="experience" aria-labelledby="experience-title" className="relative overflow-hidden bg-noir">
-      <div className="relative grid gap-14 px-5 py-28 sm:px-8 lg:px-12 lg:py-40 wide:grid-cols-[1fr_auto] wide:items-center">
+      <div className="relative mx-auto grid max-w-[1680px] gap-14 px-5 py-24 sm:px-8 lg:px-12 lg:py-32 wide:grid-cols-[1fr_auto] wide:items-center">
         <div>
-          <h2 id="experience-title" className="eyebrow text-champagne">
-            {copy.label}
+          <h2 id="experience-title" className="display max-w-3xl text-[10vw] sm:text-6xl lg:text-7xl">
+            {copy.title}
           </h2>
-          <p className="display mt-6 max-w-4xl text-[8vw] sm:text-5xl lg:text-6xl">{copy.intro}</p>
-          <ol className="mt-20 grid gap-14 lg:grid-cols-3 wide:grid-cols-1 wide:gap-10">
-            {copy.chapters.map((chapter) => (
+          <ol className="mt-16 grid gap-12 lg:grid-cols-3 wide:grid-cols-1 wide:gap-10">
+            {copy.chapters.map((chapter, i) => (
               <li key={chapter.word}>
-                <p className="display text-4xl lg:text-[3.1vw] wide:text-[3vw]">{chapter.word}</p>
+                <p className={`display text-5xl ${i === 1 ? "text-champagne" : ""}`}>{chapter.word}</p>
                 <p className="mt-5 max-w-sm leading-relaxed text-ivory/75">{chapter.text}</p>
               </li>
             ))}

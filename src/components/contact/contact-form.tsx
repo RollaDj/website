@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 
 import { sendContact, type ContactState } from "@/app/actions/contact";
+import { Arrow } from "@/components/ui/button-link";
 import { EmailLink } from "@/components/ui/email-link";
 import { PREFILL_EVENT, type PrefillDetail } from "@/components/ui/prefill-link";
 import { SITE } from "@/content/site";
@@ -28,7 +29,7 @@ type Props = {
 const initialState: ContactState = { status: "idle" };
 
 const fieldBase =
-  "w-full border-0 border-b border-ivory/20 bg-transparent px-0 py-3 text-base text-ivory placeholder:text-ivory/30 transition-colors duration-300 focus:border-champagne focus:outline-none focus:ring-0 aria-[invalid=true]:border-[#d8a28f]";
+  "w-full min-h-12 border border-ivory/15 bg-raised px-4 py-3 text-base text-ivory placeholder:text-ivory/40 transition-colors duration-150 hover:border-ivory/30 focus:border-champagne focus:outline-none focus:ring-0 aria-[invalid=true]:border-[#d8a28f]";
 
 /** Le formulaire est recréé (état remis à zéro) après un envoi réussi. */
 export function ContactForm(props: Props) {
@@ -104,7 +105,7 @@ function FormBody({ locale, form: t, privacyHref, defaultEventType, onReset }: P
         <button
           type="button"
           onClick={onReset}
-          className="eyebrow link-underline mt-10 pb-1 text-champagne"
+          className="label link-underline mt-8 inline-flex min-h-11 items-center text-ivory"
         >
           {t.status.sendAnother}
         </button>
@@ -131,9 +132,9 @@ function FormBody({ locale, form: t, privacyHref, defaultEventType, onReset }: P
   });
 
   const label = (field: ContactField, text: string, optional = false) => (
-    <label htmlFor={`contact-${field}`} className="eyebrow flex gap-2 text-ivory/55">
+    <label htmlFor={`contact-${field}`} className="label mb-2 flex gap-1.5 text-ivory/85">
       {text}
-      {optional ? <span className="normal-case tracking-normal text-ivory/35">({t.optional})</span> : <span aria-hidden="true" className="text-champagne">*</span>}
+      {optional ? <span className="font-normal text-ivory/50">({t.optional})</span> : <span aria-hidden="true" className="text-champagne">*</span>}
     </label>
   );
 
@@ -154,7 +155,7 @@ function FormBody({ locale, form: t, privacyHref, defaultEventType, onReset }: P
       action={action}
       onSubmit={onSubmit}
       noValidate
-      className="relative grid gap-x-10 gap-y-9 sm:grid-cols-2"
+      className="relative grid gap-x-6 gap-y-6 sm:grid-cols-2"
     >
       <input type="hidden" name="locale" value={locale} />
       <input ref={elapsedRef} type="hidden" name="elapsed" defaultValue="" />
@@ -248,7 +249,7 @@ function FormBody({ locale, form: t, privacyHref, defaultEventType, onReset }: P
       </div>
 
       <div className="flex flex-col gap-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-xs text-xs leading-relaxed text-ivory/45">
+        <p className="max-w-xs text-sm leading-relaxed text-ivory/60">
           {t.privacy}{" "}
           <a href={privacyHref} className="link-underline text-ivory/70">
             {t.privacyLink}
@@ -257,16 +258,10 @@ function FormBody({ locale, form: t, privacyHref, defaultEventType, onReset }: P
         <button
           type="submit"
           disabled={pending}
-          className="eyebrow group relative inline-flex items-center justify-center gap-3 overflow-hidden bg-ivory px-8 py-5 text-noir transition-opacity disabled:opacity-60"
+          className="label pressable group inline-flex h-12 shrink-0 items-center justify-center gap-2.5 bg-ivory px-6 text-noir hover:bg-champagne disabled:opacity-60"
         >
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 translate-y-full bg-champagne transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-y-0"
-          />
-          <span className="relative">{pending ? t.sending : t.submit}</span>
-          <span aria-hidden="true" className="relative transition-transform duration-500 group-hover:translate-x-1">
-            →
-          </span>
+          {pending ? t.sending : t.submit}
+          <Arrow />
         </button>
       </div>
 

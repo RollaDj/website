@@ -30,10 +30,11 @@ npm run dev            # http://localhost:3000 → /fr ou /en
 
 - **Next.js 16** (App Router, Cache Components, Turbopack) + **TypeScript**
 - **Tailwind CSS 4** — thème dans `src/app/globals.css`
-- **GSAP 3.15 + ScrollTrigger + SplitText** (`@gsap/react`) — animations
-- **Lenis** — défilement doux (désactivé si l’utilisateur réduit les animations)
-- Police **Archivo** à largeur variable (étendue pour les titres, normale pour
-  les textes), auto-hébergée via `next/font`
+- **GSAP 3.15 + ScrollTrigger + SplitText** (`@gsap/react`) — l’entrée du hero
+  et les deux moments au défilement ; défilement natif (pas de lissage)
+- Titres en **Libre Caslon Display** (la famille du logo), textes en
+  **Archivo**, auto-hébergés via `next/font`
+- Système visuel documenté dans **`DESIGN.md`**
 - Cible de déploiement : **Vercel**
 
 ## Pages
@@ -44,8 +45,9 @@ npm run dev            # http://localhost:3000 → /fr ou /en
 | Mariages | `/fr/mariage` | `/en/weddings` |
 | Mentions légales & confidentialité | `/fr/mentions-legales` | `/en/legal-notice` |
 
-Accueil, dans l’ordre : Hero → The Experience (scroll) → The Artist → En images →
-Live Formats → Selected Performances → Trusted By → Events & Bookings → Contact.
+Accueil, dans l’ordre : Hero → Le live (vidéo au défilement) → Biographie →
+Photos en live → Formats → Vidéos → Références → Événements → Demande de
+réservation.
 
 ## Où modifier quoi (sans toucher aux composants)
 
@@ -70,9 +72,9 @@ Chaque média porte un statut dans `src/content/media.ts`. Tant que
 | Hero | ✅ **Définitif** : ROLLA **détouré** (fond transparent), montage de `5.mp4` (arrivée, lunettes) + `4.mp4` (trompette, en boucle) | — |
 | The Experience (scroll) | ✅ **Définitif** : `4.mp4` (dossier Drive « Vidéos Hero ») — ROLLA à la trompette. 4K vertical → 1080×1920 (scrub) + 120 images 720×1280 (mobile) | Plus tard, éventuellement : un plan DJ pour « THE RHYTHM » |
 | Portrait « The Artist » | ✅ **Définitif** : photo HD du dossier Drive « Photos » (tapis rouge, trompette) | — |
-| En images (galerie) | ✅ **Définitif** : 7 photos HD du dossier Drive (scène, invités, altitude, platines, piste) | — |
+| Photos en live (galerie) | ✅ **Définitif** : 7 photos HD du dossier Drive (scène, invités, altitude, platines, piste) | — |
 | Visuels des 3 formats | ✅ **Définitif** : photos HD du dossier Drive (platines, trompette en cabine, duo avec saxophone) | — |
-| Selected Performances | 3 vrais extraits du site actuel (720 px, filigrane Instagram sur l’un d’eux) + **3 emplacements réservés** | Extraits clubs/hôtels, événement de marque, musiciens invités |
+| Vidéos | 3 vrais extraits du site actuel (720 px, filigrane Instagram sur l’un d’eux) + **3 emplacements réservés**, visibles seulement tant que `SHOW_MEDIA_TAGS = true` | Extraits clubs/hôtels, événement de marque, musiciens invités |
 | Événements & réservations | ✅ **Définitif** : une photo HD par contexte (projecteurs, scène, invités) | — |
 | Page Mariages | ✅ **Définitif** : en-tête et bandeau de 3 photos HD du dossier Drive | — |
 | Image de partage (`public/og-image.jpg`) | Capture du hero avec la vraie vidéo | — |
@@ -95,8 +97,8 @@ toute taille.
 
 ROLLA apparaît en grand, sans fond, **devant** le logo DJ ROLLA centré : sa
 silhouette passe devant le cœur du logo, ce qui crée un effet de profondeur à
-la manière d’une couverture de magazine. Le tout est posé sur un halo
-champagne.
+la manière d’une couverture de magazine. Sous le logo, le titre en clair
+(« DJ et trompettiste, basé à Lyon »), une phrase et deux actions.
 
 Le logo occupe **toute la largeur** de la page (aux marges près). Sur
 ordinateur, il est plus haut que l’écran : le bas du D et du J passe sous le
@@ -126,23 +128,21 @@ Les photos viennent du dossier Drive « Photos ». Elles sont exportées dans
 `src/assets/photos/` en sRGB, **sans métadonnées** (les coordonnées GPS des
 photos d’iPhone sont retirées), aux proportions d’origine, côté le plus long
 limité à 2 400 px (2 880 px pour l’en-tête Mariages). Next.js sert ensuite
-des versions AVIF/WebP à la bonne taille. Les noms de fichiers sont neutres et
-les légendes ne décrivent que ce que montre la photo : aucun lieu, client ou
-invité n’est nommé. L’image générée du dossier (« ChatGPT Image… ») n’est pas
-utilisée.
+des versions AVIF/WebP à la bonne taille. Les noms de fichiers sont neutres,
+les photos n’ont pas de légende et leurs textes alternatifs ne décrivent que
+ce qu’elles montrent : aucun lieu, client ou invité n’est nommé. L’image
+générée du dossier (« ChatGPT Image… ») n’est pas utilisée.
 
-Direction artistique : photos en noir et blanc légèrement teinté (ivoire),
-fidèle à la palette du site, et la couleur aux moments clés :
+Les photos sont en couleur, sans filtre : l’interface reste neutre (noir,
+ivoire, un seul accent) pour leur laisser la couleur.
 
-- **En images** (accueil, après « L’artiste ») : galerie horizontale. Sur
+- **Photos en live** (accueil, après la biographie) : galerie horizontale. Sur
   ordinateur, la section reste en place et les photos défilent au rythme du
-  défilement. Chaque photo passe en couleur en traversant le centre de
-  l’écran, avec un léger parallaxe, et une ligne de progression suit le
-  parcours. Sur mobile, tablette ou si les animations sont réduites : bande
-  à faire glisser (ou flèches du clavier), photos en couleur.
-- **Événements & réservations** : chaque carte porte une photo en noir et
-  blanc, qui passe en couleur au survol ou au focus clavier.
-- **Page Mariages** : en-tête en noir et blanc, puis trois photos en couleur.
+  défilement, avec une ligne de progression. Sur mobile, tablette ou si les
+  animations sont réduites : bande à faire glisser (ou flèches du clavier).
+- **Événements** : une photo par carte ; la carte monte de 2 px et la photo
+  s’agrandit légèrement au survol.
+- **Page Mariages** : en-tête photo, puis trois photos sous le déroulé.
 
 Pour changer une photo : remplacer le fichier dans `src/assets/photos/` (ou
 en ajouter un et l’importer), puis ajuster l’entrée correspondante dans

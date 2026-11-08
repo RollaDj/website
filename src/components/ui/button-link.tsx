@@ -5,34 +5,39 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   children: ReactNode;
 };
 
-const base =
-  "eyebrow group relative inline-flex items-center justify-center gap-3 overflow-hidden px-7 py-4 transition-colors duration-500";
+const base = "label pressable group inline-flex h-12 items-center justify-center gap-2.5 px-6";
 
 const variants = {
-  solid: "bg-ivory text-noir",
-  ghost: "border border-ivory/30 text-ivory hover:border-champagne hover:text-noir",
+  // Ivoire plein ; le laiton au survol.
+  solid: "bg-ivory text-noir hover:bg-champagne",
+  ghost: "border border-ivory/25 text-ivory hover:border-ivory/60 hover:bg-ivory/[0.04]",
 };
 
-/** Bouton-lien avec remplissage champagne au survol. */
+/** Bouton-lien : un verbe et ce que l'on obtient. Enfoncement au clic. */
 export function ButtonLink({ variant = "solid", className = "", children, ...props }: Props) {
   return (
     <a {...props} className={`${base} ${variants[variant]} ${className}`}>
-      <span
-        aria-hidden="true"
-        className="absolute inset-0 translate-y-full bg-champagne transition-transform duration-700 ease-[var(--ease-expo)] group-hover:translate-y-0"
-      />
-      <span className="relative flex items-center gap-3">{children}</span>
+      {children}
     </a>
   );
 }
 
+/** Flèche (icône tracée, 16 px, trait 1,5). Glisse de 2 px au survol du lien parent. */
 export function Arrow({ className = "" }: { className?: string }) {
   return (
-    <span
+    <svg
       aria-hidden="true"
-      className={`inline-block transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-1 ${className}`}
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`shrink-0 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-0.5 ${className}`}
     >
-      →
-    </span>
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
   );
 }

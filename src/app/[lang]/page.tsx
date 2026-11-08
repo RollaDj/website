@@ -28,12 +28,12 @@ export default async function HomePage() {
       <Hero locale={locale} hero={dict.hero} tags={dict.mediaTag} cutout={heroCutout} />
       <Experience copy={dict.experience} tags={dict.mediaTag} />
       <Artist locale={locale} dict={dict} />
-      <Gallery locale={locale} copy={dict.gallery} index="03" />
+      <Gallery locale={locale} copy={dict.gallery} />
       <Formats locale={locale} formats={dict.formats} tags={dict.mediaTag} />
       <Performances locale={locale} copy={dict.performances} tags={dict.mediaTag} />
       <TrustedBy copy={dict.trusted} />
       <Bookings locale={locale} copy={dict.bookings} />
-      <ContactSection locale={locale} dict={dict} index="08" />
+      <ContactSection locale={locale} dict={dict} />
       <JsonLd data={artistJsonLd(locale, dict)} />
     </PageShell>
   );

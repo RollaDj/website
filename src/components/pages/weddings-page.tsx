@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ContactSection } from "@/components/contact/contact-section";
 import { ButtonLink, Arrow } from "@/components/ui/button-link";
 import { MediaTag } from "@/components/ui/media-tag";
-import { SectionLabel } from "@/components/ui/section-label";
 import { weddingsHeroMedia, weddingsPhotos } from "@/content/media";
 import { WEDDING_TESTIMONIALS, WEDDING_TESTIMONIALS_SOURCE } from "@/content/testimonials";
 import { localeMeta, type Locale } from "@/i18n/config";
@@ -13,6 +12,8 @@ import { JsonLd, weddingsJsonLd } from "@/lib/seo";
 import { frenchTypography } from "@/lib/typography";
 
 type Props = { locale: Locale; dict: Dictionary };
+
+const H2 = "display text-[2.75rem] sm:text-5xl lg:text-[clamp(2.75rem,4vw,4.25rem)]";
 
 /** Page dédiée aux mariages (intérêt commercial et SEO). */
 export function WeddingsPage({ locale, dict }: Props) {
@@ -28,67 +29,48 @@ export function WeddingsPage({ locale, dict }: Props) {
 
   return (
     <>
-      {/* En-tête */}
-      <section className="relative isolate flex min-h-[88svh] flex-col justify-end overflow-hidden px-5 pb-14 pt-32 sm:px-8 lg:px-12 lg:pb-20">
+      {/* En-tête : la photo, le titre en clair, une action */}
+      <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-5 pb-10 pt-32 sm:px-8 lg:px-12 lg:pb-14">
         <div className="absolute inset-0 -z-10">
-          <Image src={media.image} alt={media.alt[locale]} fill priority sizes="100vw" className="tone object-cover" style={{ objectPosition: media.focus }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/60 to-noir/30" />
+          <Image src={media.image} alt={media.alt[locale]} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: media.focus }} />
+          <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/70 to-noir/20" />
         </div>
-        <MediaTag status={media.status} labels={dict.mediaTag} note={media.note} className="absolute right-5 top-24 sm:right-8 lg:right-12" />
-        <p className="eyebrow text-champagne">{t.kicker}</p>
-        <h1 data-split className="display mt-6 max-w-6xl text-[13vw] text-balance sm:text-7xl xl:text-[8.5vw]">
-          {t.title}
-        </h1>
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-          <p data-reveal className="max-w-xl text-lg leading-relaxed text-ivory/75 lg:col-span-6">
-            {t.intro}
-          </p>
-          <div data-reveal className="flex flex-wrap gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end">
-            <ButtonLink href="#contact">
-              {t.ctaTitle} <Arrow />
+        <MediaTag status={media.status} labels={dict.mediaTag} note={media.note} className="absolute right-5 top-20 sm:right-8 lg:right-12" />
+        <div className="mx-auto grid w-full max-w-[1680px] gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <h1 className="display max-w-4xl text-[2.75rem] sm:text-6xl lg:text-[clamp(3.25rem,5vw,5rem)]">{t.title}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ivory/80">{t.intro}</p>
+          </div>
+          <div className="lg:col-span-4 lg:justify-self-end">
+            <ButtonLink href="#contact" className="max-sm:w-full">
+              {t.book} <Arrow />
             </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* Le déroulé */}
-      <section aria-labelledby="moments-title" className="border-t border-ivory/10">
-        <div className="mx-auto max-w-[1680px] px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <SectionLabel index="01">{t.momentsTitle}</SectionLabel>
-          <h2 id="moments-title" className="sr-only">
+      {/* Le déroulé, puis trois photos */}
+      <section aria-labelledby="moments-title" className="border-t border-ivory/[0.08]">
+        <div className="mx-auto max-w-[1680px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+          <h2 id="moments-title" className={H2}>
             {t.momentsTitle}
           </h2>
-          <ol className="mt-14 grid gap-px bg-ivory/10 lg:grid-cols-3">
-            {t.moments.map((moment, i) => (
-              <li key={moment.name} data-reveal data-reveal-delay={i * 0.08} className="bg-noir p-8 lg:p-10">
-                <span className="eyebrow text-champagne tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="display mt-10 text-3xl sm:text-4xl lg:text-[clamp(1.75rem,2.6vw,3rem)]">{moment.name}</h3>
-                <p className="mt-6 max-w-sm leading-relaxed text-ivory/65">{moment.text}</p>
+          <ol className="mt-12 grid gap-x-12 gap-y-8 lg:mt-14 lg:grid-cols-3">
+            {t.moments.map((moment) => (
+              <li key={moment.name} className="border-t border-ivory/[0.08] pt-6">
+                <h3 className="display text-3xl lg:text-4xl">{moment.name}</h3>
+                <p className="mt-3 max-w-sm text-lg leading-relaxed text-ivory/75">{moment.text}</p>
               </li>
             ))}
           </ol>
-        </div>
-      </section>
 
-      {/* En images : trois moments, en couleur */}
-      <section aria-labelledby="wedding-photos-title" className="border-t border-ivory/10">
-        <h2 id="wedding-photos-title" className="sr-only">
-          {t.photosTitle}
-        </h2>
-        <div className="mx-auto grid max-w-[1680px] gap-5 px-5 py-24 sm:grid-cols-12 sm:items-end sm:gap-6 sm:px-8 lg:gap-8 lg:px-12 lg:py-36">
-          {weddingsPhotos.map((photo, i) => (
-            <figure
-              key={photo.image.src}
-              className={
-                ["sm:col-span-5 lg:col-span-4", "sm:col-span-7 lg:col-span-5 lg:mb-24", "sm:col-span-6 sm:col-start-4 lg:col-span-3 lg:col-start-auto"][i]
-              }
-            >
-              <div
-                data-reveal-image
-                className="relative overflow-hidden bg-anthracite"
-                style={{ aspectRatio: `${photo.image.width} / ${photo.image.height}` }}
+          <div className="mt-16 grid gap-4 sm:grid-cols-12 sm:items-end lg:mt-20 lg:gap-6">
+            {weddingsPhotos.map((photo, i) => (
+              <figure
+                key={photo.image.src}
+                className={["sm:col-span-5 lg:col-span-4", "sm:col-span-7 lg:col-span-5", "hidden sm:col-span-6 sm:col-start-4 sm:block lg:col-span-3 lg:col-start-auto"][i]}
               >
-                <div data-parallax className="absolute inset-0">
+                <div className="relative overflow-hidden bg-raised" style={{ aspectRatio: `${photo.image.width} / ${photo.image.height}` }}>
                   <Image
                     src={photo.image}
                     alt={photo.alt[locale]}
@@ -98,26 +80,25 @@ export function WeddingsPage({ locale, dict }: Props) {
                     style={{ objectPosition: photo.focus }}
                   />
                 </div>
-              </div>
-            </figure>
-          ))}
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Les formules */}
-      <section aria-labelledby="formulas-title" className="border-t border-ivory/10 bg-anthracite/30">
-        <div className="mx-auto grid max-w-[1680px] gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-36">
-          <div className="lg:col-span-4">
-            <SectionLabel index="02">{t.kicker}</SectionLabel>
-            <h2 id="formulas-title" data-split className="display mt-8 text-[8.2vw] sm:text-5xl lg:text-[3.3vw]">
-              {t.formatsTitle}
-            </h2>
-          </div>
-          <ul className="border-b border-ivory/15 lg:col-span-7 lg:col-start-6">
+      <section aria-labelledby="formulas-title" className="border-t border-ivory/[0.08]">
+        <div className="mx-auto grid max-w-[1680px] gap-12 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:px-12 lg:py-32">
+          <h2 id="formulas-title" className={`${H2} lg:col-span-4`}>
+            {t.formatsTitle}
+          </h2>
+          <ul className="border-b border-ivory/[0.08] lg:col-span-7 lg:col-start-6">
             {t.formats.map((format) => (
-              <li key={format.name} data-reveal className="grid gap-3 border-t border-ivory/15 py-8 sm:grid-cols-2 sm:gap-10">
-                <h3 className="display text-2xl xl:text-3xl">{format.name}</h3>
-                <p className="leading-relaxed text-ivory/65">{format.text}</p>
+              <li key={format.name} className="grid gap-2 border-t border-ivory/[0.08] py-6 sm:grid-cols-2 sm:gap-10">
+                <h3 className={`display text-3xl ${format.name.toLowerCase().includes("tromp") || format.name.toLowerCase().includes("trump") ? "text-champagne" : ""}`}>
+                  {format.name}
+                </h3>
+                <p className="text-lg leading-relaxed text-ivory/75">{format.text}</p>
               </li>
             ))}
           </ul>
@@ -125,16 +106,13 @@ export function WeddingsPage({ locale, dict }: Props) {
       </section>
 
       {/* Avis réels */}
-      <section aria-labelledby="reviews-title" className="border-t border-ivory/10">
-        <div className="mx-auto max-w-[1680px] px-5 py-24 sm:px-8 lg:px-12 lg:py-36">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <SectionLabel index="03">{WEDDING_TESTIMONIALS_SOURCE}</SectionLabel>
-              <h2 id="reviews-title" data-split className="display mt-8 text-[8.2vw] sm:text-5xl lg:text-6xl xl:text-7xl">
-                {t.reviewsTitle}
-              </h2>
-            </div>
-            <p data-reveal className="text-sm leading-relaxed text-ivory/55 lg:col-span-4 lg:col-start-9">
+      <section aria-labelledby="reviews-title" className="border-t border-ivory/[0.08]">
+        <div className="mx-auto max-w-[1680px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <h2 id="reviews-title" className={`${H2} lg:col-span-7`}>
+              {t.reviewsTitle}
+            </h2>
+            <p className="text-ivory/70 lg:col-span-4 lg:col-start-9 lg:justify-self-end">
               {t.reviewsSource} {WEDDING_TESTIMONIALS_SOURCE}.
               {t.originalLanguage && (
                 <>
@@ -144,18 +122,20 @@ export function WeddingsPage({ locale, dict }: Props) {
               )}
             </p>
           </div>
-          <ul className="mt-16 grid gap-px bg-ivory/10 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 xl:grid-cols-3 xl:gap-6">
             {testimonials.map((review) => (
-              <li key={review.id} data-reveal className="bg-noir">
-                <figure lang={review.lang} className="flex h-full flex-col p-8 lg:p-10">
+              <li key={review.id} className="border border-ivory/[0.08] bg-raised">
+                <figure lang={review.lang} className="flex h-full flex-col p-6 lg:p-8">
                   <blockquote className="flex-1">
-                    <p className="display text-2xl leading-tight text-champagne">“{review.title}”</p>
-                    <p className="mt-6 text-[0.95rem] leading-relaxed text-ivory/70">{review.quote}</p>
+                    <p className="display text-2xl text-champagne">
+                      {review.lang === "fr" ? `« ${review.title} »` : `“${review.title}”`}
+                    </p>
+                    <p className="mt-4 leading-relaxed text-ivory/80">{review.quote}</p>
                   </blockquote>
-                  <figcaption className="eyebrow mt-8 text-[0.625rem] text-ivory/45">
-                    <span className="text-ivory/80">{review.author}</span> · {t.weddingOn}{" "}
+                  <figcaption className="mt-6 text-sm text-ivory/60">
+                    <span className="text-ivory">{review.author}</span> · {t.weddingOn}{" "}
                     <time dateTime={review.date}>{formatDate.format(new Date(`${review.date}T00:00:00Z`))}</time> ·{" "}
-                    {WEDDING_TESTIMONIALS_SOURCE} ✓
+                    {WEDDING_TESTIMONIALS_SOURCE}
                   </figcaption>
                 </figure>
               </li>
@@ -164,18 +144,25 @@ export function WeddingsPage({ locale, dict }: Props) {
         </div>
       </section>
 
-      <ContactSection
-        locale={locale}
-        dict={dict}
-        index="04"
-        title={t.ctaTitle}
-        text={t.ctaText}
-        defaultEventType="wedding"
-      />
+      <ContactSection locale={locale} dict={dict} title={t.ctaTitle} text={t.ctaText} defaultEventType="wedding" />
 
-      <div className="border-t border-ivory/10 px-5 py-10 sm:px-8 lg:px-12">
-        <a href={pathFor("home", locale)} className="eyebrow group inline-flex items-center gap-3 text-ivory/70 hover:text-champagne">
-          <span aria-hidden="true">←</span> {t.back}
+      <div className="border-t border-ivory/[0.08] px-5 py-8 sm:px-8 lg:px-12">
+        <a href={pathFor("home", locale)} className="label group mx-auto flex min-h-11 max-w-[1680px] items-center gap-2.5 text-ivory/75 hover:text-ivory">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="transition-transform duration-200 ease-[var(--ease-out)] group-hover:-translate-x-0.5"
+          >
+            <path d="M13 8H3M7 4 3 8l4 4" />
+          </svg>
+          {t.back}
         </a>
       </div>
 

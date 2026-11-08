@@ -174,12 +174,12 @@ export const formatMedia: Record<"dj-set" | "dj-trumpet" | "dj-live", ImageMedia
 };
 
 /**
- * « En images » : galerie horizontale (accueil). Légendes descriptives
- * uniquement (ce que montre la photo) : aucun lieu ni client n'est nommé.
+ * « Photos en live » : galerie horizontale (accueil), sans légende. Les
+ * textes alternatifs décrivent ce que montre la photo : aucun lieu ni client
+ * n'est nommé.
  */
 export type GalleryPhoto = ImageMedia & {
   id: string;
-  caption: Localized;
   /** Taille dans la galerie : portrait haut, carré, paysage. */
   shape: "portrait" | "square" | "landscape";
 };
@@ -189,7 +189,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "scene",
     image: galerieSceneViolet,
     shape: "portrait",
-    caption: { fr: "Sur scène", en: "On stage" },
     alt: { fr: "ROLLA joue de la trompette sur scène, sous une lumière violette", en: "ROLLA playing the trumpet on stage, under purple light" },
     status: "final",
     note: DRIVE,
@@ -198,7 +197,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "invites",
     image: galerieInvitesTrompette,
     shape: "landscape",
-    caption: { fr: "Au milieu des invités", en: "Among the guests" },
     alt: { fr: "ROLLA joue de la trompette au milieu des invités", en: "ROLLA playing the trumpet among the guests" },
     status: "final",
     note: DRIVE,
@@ -208,7 +206,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "altitude-platines",
     image: galerieAltitudePlatines,
     shape: "square",
-    caption: { fr: "En altitude", en: "At altitude" },
     alt: {
       fr: "ROLLA aux platines en plein air, face aux montagnes enneigées",
       en: "ROLLA at the decks outdoors, facing snowy mountains",
@@ -220,7 +217,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "coeur-fete",
     image: galerieCoeurFete,
     shape: "portrait",
-    caption: { fr: "Au cœur de la fête", en: "In the thick of it" },
     alt: { fr: "ROLLA, trompette levée, entouré d’invités", en: "ROLLA, trumpet raised, surrounded by guests" },
     status: "final",
     note: DRIVE,
@@ -230,7 +226,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "cabine",
     image: galerieCabineFenetres,
     shape: "landscape",
-    caption: { fr: "Aux platines", en: "At the decks" },
     alt: { fr: "ROLLA derrière sa cabine DJ, devant de grandes fenêtres", en: "ROLLA behind his DJ booth, in front of tall windows" },
     status: "final",
     note: DRIVE,
@@ -239,7 +234,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "altitude-trompette",
     image: galerieAltitudeTrompette,
     shape: "square",
-    caption: { fr: "En plein air", en: "Open air" },
     alt: { fr: "ROLLA joue de la trompette face aux sommets enneigés", en: "ROLLA playing the trumpet facing snowy peaks" },
     status: "final",
     note: DRIVE,
@@ -248,7 +242,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: "piste",
     image: galeriePiste,
     shape: "portrait",
-    caption: { fr: "Sur la piste", en: "On the dance floor" },
     alt: { fr: "ROLLA traverse la piste, trompette à la main, au milieu des danseurs", en: "ROLLA crossing the dance floor, trumpet in hand, among dancers" },
     status: "final",
     note: DRIVE,

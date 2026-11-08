@@ -18,7 +18,7 @@ export function MediaTag({ status, labels, note, className = "" }: Props) {
   return (
     <span
       title={note}
-      className={`eyebrow pointer-events-auto inline-flex items-center gap-2 border border-dashed border-champagne/50 bg-noir/70 px-2.5 py-1.5 text-[0.625rem] tracking-[0.2em] text-champagne backdrop-blur-sm ${className}`}
+      className={`pointer-events-auto inline-flex items-center gap-2 border border-dashed border-champagne/50 bg-noir/85 px-2.5 py-1 text-xs text-champagne ${className}`}
     >
       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-champagne" />
       {status === "placeholder" ? labels.placeholder : labels.temporary}
