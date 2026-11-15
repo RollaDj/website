@@ -11,6 +11,12 @@ export type CutoutVideoSource = {
   poster: string;
   /** Image fixe détourée (animations réduites / navigateur sans WebGL). */
   still: string;
+  /** Versions allégées des deux images, pour les petits écrans. */
+  mobilePoster?: string;
+  mobileStill?: string;
+  /** Dimensions de l'image détourée (réserve la place avant le chargement). */
+  width: number;
+  height: number;
   /** Début de la boucle, en secondes : l'introduction n'est jouée qu'une fois. */
   loopStart: number;
 };
@@ -24,6 +30,17 @@ void main() {
   uv = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5);
   gl_Position = vec4(p, 0.0, 1.0);
 }`;
+
+/**
+ * Garde-fou de fluidité : après quelques images d'échauffement, le coût de
+ * chaque image sur le fil principal est mesuré. Trois images au-dessus du
+ * seuil suffisent à abandonner la vidéo ; douze images mesurées sans cela
+ * la valident.
+ */
+const WARMUP_FRAMES = 2;
+const SAMPLE_FRAMES = 12;
+const MAX_SLOW_FRAMES = 3;
+const MAX_DRAW_MS = 12;
 
 // Couleur dans la moitié gauche, alpha dans la moitié droite ; sortie prémultipliée.
 const FRAGMENT = `
@@ -39,14 +56,18 @@ void main() {
 
 /**
  * Vidéo détourée (fond transparent), rendue en WebGL.
+ * L'image détourée (`poster`) est dans le HTML et s'affiche tout de suite ;
+ * la vidéo n'est demandée qu'une fois la page chargée, puis prend le relais.
  * L'introduction est jouée une fois, puis la boucle repart de `loopStart`.
- * Lecture suspendue hors écran ; image fixe si les animations sont réduites.
+ * Lecture suspendue hors écran ; image fixe si les animations sont réduites
+ * ou si l'économie de données est activée.
  */
-export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, className = "", alt }: Props) {
+export function CutoutVideo({ src, mobileSrc, poster, still, mobilePoster, mobileStill, width, height, loopStart, className = "", alt }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const sourceRef = useRef<HTMLSourceElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
@@ -54,6 +75,7 @@ export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, classNam
     const img = imgRef.current!;
 
     const showStill = () => {
+      if (sourceRef.current) sourceRef.current.srcset = mobileStill ?? still;
       img.src = still;
       img.style.opacity = "1";
       canvas.style.opacity = "0";
@@ -62,6 +84,8 @@ export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, classNam
       showStill();
       return;
     }
+    // Économie de données : l'image détourée reste, la vidéo n'est pas téléchargée.
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
 
     const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) {
@@ -104,13 +128,46 @@ export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, classNam
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
+    // Garde-fou : si le rendu est trop lent (pas d'accélération graphique,
+    // appareil modeste), la vidéo est abandonnée au profit de l'image fixe,
+    // avant d'avoir été montrée.
+    let frames = 0;
+    let slowFrames = 0;
+    let slowest = 0;
+    let tooSlow = false;
     let shown = false;
+    let observer: IntersectionObserver | null = null;
     const draw = () => {
-      if (video.readyState < 2) return;
+      if (video.readyState < 2 || tooSlow) return;
+      const before = performance.now();
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (frames < WARMUP_FRAMES + SAMPLE_FRAMES) {
+        const cost = performance.now() - before;
+        frames += 1;
+        if (frames > WARMUP_FRAMES) {
+          slowest = Math.max(slowest, cost);
+          // Une image trois fois plus lente que le seuil suffit à trancher.
+          if (cost > MAX_DRAW_MS) slowFrames += cost > MAX_DRAW_MS * 3 ? MAX_SLOW_FRAMES : 1;
+          if (slowFrames >= MAX_SLOW_FRAMES) {
+            wrap.current?.setAttribute("data-draw", `slow (${slowest.toFixed(0)} ms)`);
+            tooSlow = true;
+            stop();
+            release();
+            showStill();
+            return;
+          }
+        }
+        if (frames === WARMUP_FRAMES + SAMPLE_FRAMES) {
+          wrap.current?.setAttribute("data-draw", `ok (${slowest.toFixed(1)} ms)`);
+          // Rendu fluide : la vidéo reprend au début (l'image affichée
+          // jusque-là est sa première image) et le canvas prend le relais.
+          video.currentTime = 0;
+        }
+        return;
+      }
       if (!shown) {
         shown = true;
         canvas.style.opacity = "1";
@@ -134,7 +191,7 @@ export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, classNam
       handle = v.requestVideoFrameCallback ? v.requestVideoFrameCallback(tick) : requestAnimationFrame(tick);
     };
     const start = () => {
-      if (running) return;
+      if (running || tooSlow) return;
       running = true;
       video.play().catch(() => {});
       tick();
@@ -145,21 +202,37 @@ export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, classNam
       if (v.cancelVideoFrameCallback) v.cancelVideoFrameCallback(handle);
       else cancelAnimationFrame(handle);
     };
+    const release = () => {
+      observer?.disconnect();
+      video.removeAttribute("src");
+      video.load();
+    };
     const onEnded = () => {
       video.currentTime = loopStart;
       video.play().catch(() => {});
     };
     video.addEventListener("ended", onEnded);
 
-    video.src = mobileSrc && window.matchMedia("(max-width: 767px)").matches ? mobileSrc : src;
     const onReady = () => draw();
     video.addEventListener("loadeddata", onReady);
 
-    const observer = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
-    observer.observe(wrap.current!);
+    // La vidéo passe après le chargement de la page : elle ne retarde ni le
+    // texte, ni l'image détourée, ni l'interactivité.
+    let timer = 0;
+    const load = () => {
+      timer = window.setTimeout(() => {
+        video.src = mobileSrc && window.matchMedia("(max-width: 767px)").matches ? mobileSrc : src;
+        observer = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+        observer.observe(wrap.current!);
+      }, 300);
+    };
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener("load", load);
+      window.clearTimeout(timer);
+      observer?.disconnect();
       resizeObserver.disconnect();
       stop();
       video.removeEventListener("ended", onEnded);
@@ -167,26 +240,34 @@ export function CutoutVideo({ src, mobileSrc, poster, still, loopStart, classNam
       video.removeAttribute("src");
       video.load();
     };
-  }, [src, mobileSrc, still, loopStart]);
+  }, [src, mobileSrc, still, mobileStill, loopStart]);
 
   return (
     <div ref={wrap} className={`relative ${className}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- image détourée (transparence) */}
-      <img
-        ref={imgRef}
-        src={poster}
-        alt={alt}
-        className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
-      />
+      <picture>
+        {mobilePoster && <source ref={sourceRef} media="(max-width: 767px)" srcSet={mobilePoster} />}
+        {/* Image détourée (transparence), servie telle quelle : c'est le plus grand élément du premier écran. */}
+        <img
+          ref={imgRef}
+          src={poster}
+          alt={alt}
+          width={width}
+          height={height}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-contain transition-opacity duration-500"
+        />
+      </picture>
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500" />
       <video
         ref={videoRef}
         muted
         playsInline
         preload="auto"
+        disablePictureInPicture
         aria-hidden="true"
         tabIndex={-1}
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+        // Source de texture uniquement : 1 px, invisible (le rendu se fait dans le canvas).
+        className="pointer-events-none absolute left-0 top-0 h-px w-px opacity-0"
       />
     </div>
   );

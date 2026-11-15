@@ -3,13 +3,8 @@ import type { StaticImageData } from "next/image";
 import evenementInvitesDanse from "@/assets/photos/evenement-invites-danse.jpg";
 import evenementProjecteurs from "@/assets/photos/evenement-projecteurs.jpg";
 import evenementSceneEcran from "@/assets/photos/evenement-scene-ecran.jpg";
-import galerieAltitudePlatines from "@/assets/photos/galerie-altitude-platines.jpg";
 import galerieAltitudeTrompette from "@/assets/photos/galerie-altitude-trompette.jpg";
-import galerieCabineFenetres from "@/assets/photos/galerie-cabine-fenetres.jpg";
-import galerieCoeurFete from "@/assets/photos/galerie-coeur-fete.jpg";
 import galerieInvitesTrompette from "@/assets/photos/galerie-invites-trompette.jpg";
-import galeriePiste from "@/assets/photos/galerie-piste.jpg";
-import galerieSceneViolet from "@/assets/photos/galerie-scene-violet.jpg";
 import mariageAmbiance from "@/assets/photos/mariage-ambiance.jpg";
 import mariageInvitesTrompette from "@/assets/photos/mariage-invites-trompette.jpg";
 import mariageSourire from "@/assets/photos/mariage-sourire.jpg";
@@ -17,54 +12,33 @@ import mariageTrompetteLive from "@/assets/photos/mariage-trompette-live.jpg";
 import rollaDuoSaxophone from "@/assets/photos/rolla-duo-saxophone.jpg";
 import rollaPlatinesFenetres from "@/assets/photos/rolla-platines-fenetres.jpg";
 import rollaTapisRouge from "@/assets/photos/rolla-tapis-rouge.jpg";
-import rollaTrompetteCabine from "@/assets/photos/rolla-trompette-cabine.jpg";
 
 /**
  * ─────────────────────────────────────────────────────────────────────────
  *  MÉDIAS DU SITE — fichier unique à modifier pour remplacer vidéos et photos
  * ─────────────────────────────────────────────────────────────────────────
  *
- *  status :
- *   - "placeholder" : média provisoire (visuel abstrait ou emplacement vide).
- *   - "temporary"   : vrai média de ROLLA repris du site actuel, mais en
- *                     basse définition → à remplacer par une version HD.
- *   - "final"       : média définitif.
- *
- *  Tant que SHOW_MEDIA_TAGS vaut true, une petite étiquette signale sur le
- *  site chaque média non définitif. Passer à false pour la mise en ligne.
+ *  Tout ce qui est montré ici est un vrai média de ROLLA (dossier Drive
+ *  « website »). Rien n'est généré ni simulé. Les médias qui manquent encore
+ *  ont un EMPLACEMENT nommé (voir `childhoodPhoto`) : tant qu'il vaut `null`,
+ *  le site n'affiche rien à cet endroit une fois en ligne, et un cadre en
+ *  pointillés tant que l'indexation n'est pas ouverte (ALLOW_INDEXING).
  */
-export const SHOW_MEDIA_TAGS = true;
-
-export type MediaStatus = "placeholder" | "temporary" | "final";
 type Localized = { fr: string; en: string };
 
 export type ImageMedia = {
   image: StaticImageData;
   alt: Localized;
-  status: MediaStatus;
-  note: string;
   /** Point d'intérêt pour le recadrage (CSS object-position), ex. "50% 30%". */
   focus?: string;
+  /** Note interne : origine du fichier. */
+  note: string;
 };
 
 /** Photos fournies (dossier Drive « Photos ») : exportées en sRGB, sans métadonnées (GPS retiré), proportions d’origine. */
 const DRIVE = "Photo du dossier Drive « Photos »";
-
-export type VideoMedia = {
-  src: string;
-  /** Version allégée pour mobile (facultative). */
-  mobileSrc?: string;
-  /** Première image (affichée avant la lecture). */
-  poster: string;
-  /** Image fixe (dernière image, ou si les animations sont réduites). */
-  still?: string;
-  /** Proportions d'origine : une vidéo verticale n'est jamais recadrée sur ordinateur. */
-  orientation?: "portrait" | "landscape";
-  /** Lecture en boucle (sinon : lue une fois puis arrêtée sur la dernière image). */
-  loop?: boolean;
-  status: MediaStatus;
-  note: string;
-};
+/** Vidéos fournies (dossier Drive « website ») : proportions et cadence d’origine, jamais agrandies. */
+const REEL = "ROLLA_reel_v2.mp4 (dossier Drive « website »), 1080×1920, 25 i/s";
 
 /**
  * Vidéo détourée (fond transparent) : fichier « côte à côte » — couleur à
@@ -74,189 +48,121 @@ export type VideoMedia = {
 export type CutoutMedia = {
   src: string;
   mobileSrc?: string;
-  /** Première image détourée (WebP transparent). */
+  /** Première image détourée (WebP transparent) : c'est elle qui s'affiche d'abord. */
   poster: string;
-  /** Image fixe détourée (animations réduites). */
+  /** Image fixe détourée (animations réduites, économie de données, appareil trop lent). */
   still: string;
+  /** Les deux mêmes images en 720×1280, pour les téléphones. */
+  mobilePoster: string;
+  mobileStill: string;
+  width: number;
+  height: number;
   /** Début de la boucle (s) : l'introduction n'est jouée qu'une fois. */
   loopStart: number;
   alt: Localized;
-  status: MediaStatus;
   note: string;
 };
 
 /**
- * Hero : ROLLA détouré, en grand. Montage de deux vidéos du dossier Drive
- * « Vidéos Hero » : arrivée face caméra et lunettes (5.mp4), raccord fondu,
- * puis boucle à la trompette (4.mp4) dont la fin se fond dans le début.
+ * 1 · INTRO — ROLLA détouré, en grand, devant son logo. Montage de deux
+ * vidéos du dossier Drive « Vidéos Hero » : arrivée face caméra et lunettes
+ * (5.mp4), raccord fondu, puis boucle à la trompette (4.mp4).
  */
 export const heroCutout: CutoutMedia = {
   src: "/media/hero/rolla-cutout.mp4",
   mobileSrc: "/media/hero/rolla-cutout-mobile.mp4",
   poster: "/media/hero/rolla-cutout-poster.webp",
   still: "/media/hero/rolla-cutout-still.webp",
+  mobilePoster: "/media/hero/rolla-cutout-poster-mobile.webp",
+  mobileStill: "/media/hero/rolla-cutout-still-mobile.webp",
+  width: 1080,
+  height: 1920,
   loopStart: 5.68,
   alt: {
     fr: "ROLLA s’avance, met ses lunettes de soleil puis joue de la trompette",
     en: "ROLLA walks in, puts on his sunglasses, then plays the trumpet",
   },
-  status: "final",
   note: "Détourage (Robust Video Matting) et montage de 5.mp4 + 4.mp4 ; 1080×1920 (+ 720×1280 mobile).",
 };
 
+/** 1 · INTRO — en médaillon : ROLLA aux platines (le premier écran montre les deux gestes). */
+export const heroDecks: ImageMedia = {
+  image: rollaPlatinesFenetres,
+  alt: { fr: "ROLLA aux platines, souriant, devant de grandes fenêtres", en: "ROLLA at the decks, smiling, in front of tall windows" },
+  focus: "50% 62%",
+  note: DRIVE,
+};
+
 /**
- * « The Experience » : séquence synchronisée au scroll — ROLLA à la trompette
- * (dossier Drive « Vidéos Hero », fichier 4.mp4).
- * Préparée avec : scripts/prepare-media.sh experience 4.mp4
- * - ordinateur : vidéo optimisée pour le scrubbing (image-clé toutes les 4 images) ;
- * - mobile : séquence de 120 images (plus fluide sur téléphone).
- * `cues` : début/fin de chaque mot (RHYTHM, TRUMPET, ENERGY) en fraction
- * (0 → 1) de la séquence.
+ * 2 · LE LIVE — séquence pilotée par le défilement (ordinateur) :
+ * la trompette en gros plan → ROLLA derrière les platines → la salle.
+ * Préparée avec : scripts/prepare-media.sh sequence <reel> "<plans>"
+ *  - `video`   : une image-clé toutes les 4 images, sans son (positionnement précis) ;
+ *  - `montage` : le même montage, léger, lu en boucle muette sur téléphone ;
+ *  - `poster`  : la première image de la séquence, affichée pendant le chargement ;
+ *  - `stills`  : une image fixe par chapitre (animations réduites, liste des chapitres) ;
+ *  - `cues`    : début / fin de chaque chapitre, en fraction (0 → 1) de la séquence
+ *                (valeurs affichées par le script).
  */
-export const experienceMedia = {
-  video: "/media/experience/experience.mp4",
-  poster: "/media/experience/experience-poster.jpg",
-  still: "/media/experience/experience-still.jpg",
-  orientation: "portrait" as "portrait" | "landscape",
-  frames: {
-    path: (index: number) => `/media/experience/mobile/f${String(index).padStart(4, "0")}.webp`,
-    count: 120,
-    width: 720,
-    height: 1280,
-  },
+export const liveSequence = {
+  video: "/media/live/sequence.mp4",
+  montage: "/media/live/montage-mobile.mp4",
+  poster: "/media/live/sequence-poster.jpg",
+  stills: ["/media/live/chapter-1.jpg", "/media/live/chapter-2.jpg", "/media/live/chapter-3.jpg"],
+  width: 1080,
+  height: 1920,
+  /** Durée de la séquence, en secondes. */
+  duration: 8,
   cues: [
-    [0.1, 0.37],
-    [0.4, 0.66],
-    [0.69, 0.92],
+    [0.0, 0.295],
+    [0.295, 0.53],
+    [0.53, 1.0],
   ] as [number, number][],
-  status: "final" as MediaStatus,
-  note: "Source : 4.mp4 (4K vertical 2160×3840, 25 i/s, 15,4 s) → 1080×1920 (ordinateur) et 120 images 720×1280 (mobile).",
-};
-
-/** Section « The Artist ». */
-export const artistPortraitMedia: ImageMedia = {
-  image: rollaTapisRouge,
   alt: {
-    fr: "ROLLA s’avance sur un tapis rouge, trompette à la main, souriant",
-    en: "ROLLA walking down a red carpet, trumpet in hand, smiling",
+    fr: "Gros plan sur les pistons de la trompette, puis ROLLA derrière ses platines, puis la piste de danse où il joue au milieu des invités",
+    en: "Close-up on the trumpet valves, then ROLLA behind his decks, then the dance floor where he plays among the guests",
   },
-  status: "final",
-  note: `${DRIVE} (8758_940429_131.jpg).`,
-  focus: "50% 35%",
+  note: `Plans tirés de ${REEL}.`,
 };
 
-/** Section « Live formats » : un visuel par format. */
-export const formatMedia: Record<"dj-set" | "dj-trumpet" | "dj-live", ImageMedia> = {
-  "dj-set": {
-    image: rollaPlatinesFenetres,
-    alt: { fr: "ROLLA aux platines, souriant, devant de grandes fenêtres", en: "ROLLA at the decks, smiling, in front of tall windows" },
-    status: "final",
-    note: DRIVE,
-    focus: "50% 40%",
-  },
-  "dj-trumpet": {
-    image: rollaTrompetteCabine,
-    alt: { fr: "ROLLA joue de la trompette derrière sa cabine DJ", en: "ROLLA playing the trumpet behind his DJ booth" },
-    status: "final",
-    note: DRIVE,
-    focus: "45% 40%",
-  },
-  "dj-live": {
-    image: rollaDuoSaxophone,
-    alt: {
-      fr: "ROLLA, trompette à la main, aux côtés d’une saxophoniste",
-      en: "ROLLA with his trumpet, alongside a saxophonist",
-    },
-    status: "final",
-    note: DRIVE,
-    focus: "50% 30%",
-  },
+/** Extrait à regarder avec le son, uniquement à la demande du visiteur. */
+export type ClipMedia = {
+  src: string;
+  /** Version allégée (480 px de large) pour les téléphones. */
+  mobileSrc: string;
+  poster: string;
+  width: number;
+  height: number;
+  /** Durée, en secondes (affichée sur le bouton). */
+  duration: number;
+  alt: Localized;
+  note: string;
 };
 
-/**
- * « Photos en live » : galerie horizontale (accueil), sans légende. Les
- * textes alternatifs décrivent ce que montre la photo : aucun lieu ni client
- * n'est nommé.
- */
-export type GalleryPhoto = ImageMedia & {
-  id: string;
-  /** Taille dans la galerie : portrait haut, carré, paysage. */
-  shape: "portrait" | "square" | "landscape";
+/** 2 · LE LIVE — le film de 30 secondes, avec le son. */
+export const liveReel: ClipMedia = {
+  src: "/media/live/reel.mp4",
+  mobileSrc: "/media/live/reel-mobile.mp4",
+  poster: "/media/live/reel-poster.jpg",
+  width: 720,
+  height: 1280,
+  duration: 30,
+  alt: {
+    fr: "ROLLA, lunettes de soleil, joue de la trompette, filmé en contre-plongée",
+    en: "ROLLA in sunglasses playing the trumpet, filmed from below",
+  },
+  note: `${REEL} → 720×1280 et 480×854, bande-son d’origine.`,
 };
 
-export const galleryPhotos: GalleryPhoto[] = [
-  {
-    id: "scene",
-    image: galerieSceneViolet,
-    shape: "portrait",
-    alt: { fr: "ROLLA joue de la trompette sur scène, sous une lumière violette", en: "ROLLA playing the trumpet on stage, under purple light" },
-    status: "final",
-    note: DRIVE,
-  },
-  {
-    id: "invites",
+/** 3 · ÉVÉNEMENTS — un visuel par contexte. */
+export type EventContext = "wedding" | "corporate" | "private" | "club";
+
+export const eventsMedia: Record<EventContext, ImageMedia> = {
+  wedding: {
     image: galerieInvitesTrompette,
-    shape: "landscape",
     alt: { fr: "ROLLA joue de la trompette au milieu des invités", en: "ROLLA playing the trumpet among the guests" },
-    status: "final",
-    note: DRIVE,
     focus: "60% 40%",
-  },
-  {
-    id: "altitude-platines",
-    image: galerieAltitudePlatines,
-    shape: "square",
-    alt: {
-      fr: "ROLLA aux platines en plein air, face aux montagnes enneigées",
-      en: "ROLLA at the decks outdoors, facing snowy mountains",
-    },
-    status: "final",
     note: DRIVE,
-  },
-  {
-    id: "coeur-fete",
-    image: galerieCoeurFete,
-    shape: "portrait",
-    alt: { fr: "ROLLA, trompette levée, entouré d’invités", en: "ROLLA, trumpet raised, surrounded by guests" },
-    status: "final",
-    note: DRIVE,
-    focus: "60% 30%",
-  },
-  {
-    id: "cabine",
-    image: galerieCabineFenetres,
-    shape: "landscape",
-    alt: { fr: "ROLLA derrière sa cabine DJ, devant de grandes fenêtres", en: "ROLLA behind his DJ booth, in front of tall windows" },
-    status: "final",
-    note: DRIVE,
-  },
-  {
-    id: "altitude-trompette",
-    image: galerieAltitudeTrompette,
-    shape: "square",
-    alt: { fr: "ROLLA joue de la trompette face aux sommets enneigés", en: "ROLLA playing the trumpet facing snowy peaks" },
-    status: "final",
-    note: DRIVE,
-  },
-  {
-    id: "piste",
-    image: galeriePiste,
-    shape: "portrait",
-    alt: { fr: "ROLLA traverse la piste, trompette à la main, au milieu des danseurs", en: "ROLLA crossing the dance floor, trumpet in hand, among dancers" },
-    status: "final",
-    note: DRIVE,
-    focus: "50% 30%",
-  },
-];
-
-/** « Événements & réservations » : un visuel par contexte. */
-export const bookingsMedia: Record<"club" | "corporate" | "private", ImageMedia> = {
-  club: {
-    image: evenementProjecteurs,
-    alt: { fr: "ROLLA à la trompette sous les projecteurs", en: "ROLLA playing the trumpet under spotlights" },
-    status: "final",
-    note: DRIVE,
-    focus: "60% 35%",
   },
   corporate: {
     image: evenementSceneEcran,
@@ -264,18 +170,76 @@ export const bookingsMedia: Record<"club" | "corporate" | "private", ImageMedia>
       fr: "ROLLA sur scène, trompette à la main, devant un écran lumineux",
       en: "ROLLA on stage, trumpet in hand, in front of a bright screen",
     },
-    status: "final",
-    note: DRIVE,
     focus: "45% 30%",
+    note: DRIVE,
   },
   private: {
     image: evenementInvitesDanse,
     alt: { fr: "ROLLA joue de la trompette au milieu des invités qui dansent", en: "ROLLA playing the trumpet among dancing guests" },
-    status: "final",
-    note: DRIVE,
     focus: "50% 30%",
+    note: DRIVE,
+  },
+  club: {
+    image: evenementProjecteurs,
+    alt: { fr: "ROLLA à la trompette sous les projecteurs", en: "ROLLA playing the trumpet under spotlights" },
+    focus: "60% 35%",
+    note: DRIVE,
   },
 };
+
+/** 3 · ÉVÉNEMENTS — Maison Bélier : ROLLA et Elisa. */
+export const maisonBelierPhoto: ImageMedia = {
+  image: rollaDuoSaxophone,
+  alt: {
+    fr: "ROLLA, trompette à la main, et Elisa, saxophone à la main",
+    en: "ROLLA holding his trumpet and Elisa holding her saxophone",
+  },
+  focus: "50% 30%",
+  note: DRIVE,
+};
+
+/** 3 · ÉVÉNEMENTS — Maison Bélier : la vidéo de présentation, avec le son. */
+export const maisonBelierClip: ClipMedia = {
+  src: "/media/maison-belier/presentation.mp4",
+  mobileSrc: "/media/maison-belier/presentation-mobile.mp4",
+  poster: "/media/maison-belier/presentation-poster.jpg",
+  width: 540,
+  height: 960,
+  duration: 47,
+  alt: {
+    fr: "Elisa joue du saxophone au milieu des invités",
+    en: "Elisa playing the saxophone among the guests",
+  },
+  note: "maisonbelier.mp4 (dossier Drive « website ») → 540×960 et 480×854, bande-son d’origine.",
+};
+
+/** 3 · ÉVÉNEMENTS — bandeau pleine largeur avant les références. */
+export const referencesBanner: ImageMedia = {
+  image: galerieAltitudeTrompette,
+  alt: { fr: "ROLLA joue de la trompette face aux sommets enneigés", en: "ROLLA playing the trumpet facing snowy peaks" },
+  focus: "50% 32%",
+  note: DRIVE,
+};
+
+/** 4 · PARCOURS — portrait. */
+export const storyPortrait: ImageMedia = {
+  image: rollaTapisRouge,
+  alt: {
+    fr: "ROLLA s’avance sur un tapis rouge, trompette à la main, souriant",
+    en: "ROLLA walking down a red carpet, trumpet in hand, smiling",
+  },
+  focus: "50% 35%",
+  note: `${DRIVE} (8758_940429_131.jpg).`,
+};
+
+/**
+ * 4 · PARCOURS — EMPLACEMENT : photo d'enfance (la trompette au conservatoire,
+ * la famille de musiciens). Aucune photo de ce type n'a été fournie.
+ * Pour l'ajouter : déposer le fichier dans src/assets/photos/, l'importer en
+ * haut de ce fichier, puis remplacer `null` par
+ *   { image: monImport, alt: { fr: "…", en: "…" }, note: "…" }
+ */
+export const childhoodPhoto: ImageMedia | null = null;
 
 /** Page Mariages : visuel d'en-tête. */
 export const weddingsHeroMedia: ImageMedia = {
@@ -284,9 +248,8 @@ export const weddingsHeroMedia: ImageMedia = {
     fr: "ROLLA joue de la trompette au milieu des invités d’un mariage",
     en: "ROLLA playing the trumpet among wedding guests",
   },
-  status: "final",
-  note: DRIVE,
   focus: "55% 35%",
+  note: DRIVE,
 };
 
 /** Page Mariages : bandeau de trois photos. */
@@ -294,89 +257,18 @@ export const weddingsPhotos: ImageMedia[] = [
   {
     image: mariageSourire,
     alt: { fr: "ROLLA sourit, trompette à la main, entouré d’invités", en: "ROLLA smiling, trumpet in hand, surrounded by guests" },
-    status: "final",
-    note: DRIVE,
     focus: "50% 30%",
+    note: DRIVE,
   },
   {
     image: mariageAmbiance,
     alt: { fr: "ROLLA au milieu des invités, trompette à la main", en: "ROLLA among the guests, trumpet in hand" },
-    status: "final",
     note: DRIVE,
   },
   {
     image: mariageTrompetteLive,
     alt: { fr: "ROLLA joue de la trompette, au cœur de la soirée", en: "ROLLA playing the trumpet, in the middle of the party" },
-    status: "final",
-    note: DRIVE,
     focus: "60% 30%",
-  },
-];
-
-/**
- * « Selected performances » : galerie vidéo.
- * Les trois premières vidéos sont de vrais extraits du site actuel.
- * Les entrées sans `video` sont des emplacements réservés (rien n'est inventé).
- */
-export type Performance = {
-  id: string;
-  category: Localized;
-  title: Localized;
-  video?: VideoMedia;
-  /** Format de la vidéo (pour la fenêtre plein écran). */
-  orientation?: "portrait" | "landscape";
-};
-
-export const performances: Performance[] = [
-  {
-    id: "club-dj-set",
-    category: { fr: "DJ set", en: "DJ set" },
-    title: { fr: "En club", en: "In the club" },
-    orientation: "portrait",
-    video: {
-      src: "/media/performances/club-dj-set.mp4",
-      poster: "/media/performances/club-dj-set-poster.jpg",
-      status: "temporary",
-      note: "Extrait du site actuel (720 px, filigrane Instagram).",
-    },
-  },
-  {
-    id: "live-trumpet-room",
-    category: { fr: "DJ × Trompette", en: "DJ × Trumpet" },
-    title: { fr: "Au cœur du public", en: "Among the guests" },
-    orientation: "portrait",
-    video: {
-      src: "/media/performances/live-trumpet-room.mp4",
-      poster: "/media/performances/live-trumpet-room-poster.jpg",
-      status: "temporary",
-      note: "Extrait du site actuel (720 px).",
-    },
-  },
-  {
-    id: "open-air-stage",
-    category: { fr: "DJ × Trompette", en: "DJ × Trumpet" },
-    title: { fr: "Scène en plein air", en: "Open-air stage" },
-    orientation: "portrait",
-    video: {
-      src: "/media/performances/open-air-stage.mp4",
-      poster: "/media/performances/open-air-stage-poster.jpg",
-      status: "temporary",
-      note: "Extrait du site actuel (720 px).",
-    },
-  },
-  {
-    id: "club-hotel",
-    category: { fr: "Clubs & hôtels", en: "Clubs & hotels" },
-    title: { fr: "Emplacement réservé", en: "Reserved slot" },
-  },
-  {
-    id: "brand-event",
-    category: { fr: "Événement de marque", en: "Brand event" },
-    title: { fr: "Emplacement réservé", en: "Reserved slot" },
-  },
-  {
-    id: "guest-musicians",
-    category: { fr: "Musiciens invités", en: "Guest musicians" },
-    title: { fr: "Emplacement réservé", en: "Reserved slot" },
+    note: DRIVE,
   },
 ];

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { SOCIALS } from "@/content/site";
+import { GENRES, SOCIALS } from "@/content/site";
 import { localeMeta, locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { alternatesFor, pathFor, type PageKey } from "@/i18n/routes";
@@ -42,22 +42,43 @@ export function buildMetadata(
   };
 }
 
-/** Données structurées de l'artiste (schema.org). */
+/**
+ * Données structurées (schema.org) : le site et l'artiste.
+ * Uniquement des informations confirmées par les press kits et le site
+ * actuel : nom, ville, styles, zone d'activité, profils officiels.
+ */
 export function artistJsonLd(locale: Locale, dict: Dictionary) {
   const base = getSiteUrl();
+  const artistId = new URL("/#rolla", base).toString();
+  const home = new URL(pathFor("home", locale), base).toString();
   return {
     "@context": "https://schema.org",
-    "@type": "MusicGroup",
-    "@id": new URL("/#rolla", base).toString(),
-    name: "ROLLA",
-    alternateName: "Rolla DJ",
-    url: new URL(pathFor("home", locale), base).toString(),
-    image: new URL("/og-image.jpg", base).toString(),
-    description: dict.meta.home.description,
-    genre: ["House", "Electronic", "Live music"],
-    foundingLocation: { "@type": "Place", name: "Lyon, France" },
-    areaServed: ["FR", "Worldwide"],
-    sameAs: SOCIALS.map((s) => s.href),
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": new URL("/#website", base).toString(),
+        url: home,
+        name: "ROLLA",
+        inLanguage: locale,
+        publisher: { "@id": artistId },
+      },
+      {
+        "@type": "MusicGroup",
+        "@id": artistId,
+        name: "ROLLA",
+        alternateName: "DJ ROLLA",
+        url: home,
+        image: new URL("/og-image.jpg", base).toString(),
+        description: dict.meta.home.description,
+        genre: [...GENRES],
+        location: {
+          "@type": "Place",
+          address: { "@type": "PostalAddress", addressLocality: "Lyon", addressCountry: "FR" },
+        },
+        areaServed: ["France", "Europe"],
+        sameAs: SOCIALS.map((s) => s.href),
+      },
+    ],
   };
 }
 

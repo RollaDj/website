@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { pathFor, type PageKey } from "@/i18n/routes";
-import { gsap, useGSAP } from "@/lib/gsap";
 
 import { LanguageSwitcher } from "./language-switcher";
 
@@ -21,19 +20,18 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
 
   // Liens d'ancre : relatifs sur l'accueil, absolus depuis les autres pages.
   const href = (id: string) => (page === "home" ? `#${id}` : pathFor("home", locale, id));
   const links = [
-    { id: "experience", label: nav.experience },
-    { id: "artist", label: nav.artist },
-    { id: "formats", label: nav.formats },
-    { id: "performances", label: nav.performances },
-    { id: "bookings", label: nav.bookings },
+    { href: href("live"), label: nav.live },
+    { href: href("events"), label: nav.events },
+    { href: href("story"), label: nav.story },
+    { href: pathFor("weddings", locale), label: nav.weddings, current: page === "weddings" },
   ];
 
-  // Fond au défilement ; masquée en descendant, réapparaît en remontant.
+  // Fond au défilement ; masquée en descendant, réapparaît en remontant
+  // (et dès qu'un de ses liens reçoit le focus clavier).
   useEffect(() => {
     let last = window.scrollY;
     let frame = 0;
@@ -68,90 +66,81 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
     };
   }, [open]);
 
-  useGSAP(
-    () => {
-      if (!open || !menuRef.current) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      // Ouverture : fondu et montée de quelques pixels, léger décalage.
-      gsap.from(menuRef.current.querySelectorAll("[data-menu-item]"), {
-        opacity: 0,
-        y: 8,
-        duration: 0.32,
-        stagger: 0.04,
-        ease: "power3.out",
-      });
-    },
-    { dependencies: [open], scope: menuRef },
-  );
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-[var(--ease-out)] ${
-        hidden && !open ? "-translate-y-full" : "translate-y-0"
-      }`}
-    >
-      <div
-        aria-hidden="true"
-        className={`absolute inset-0 border-b border-ivory/[0.08] bg-noir transition-opacity duration-300 ${
-          scrolled ? "opacity-100" : "opacity-0"
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-[var(--ease-out)] focus-within:translate-y-0 ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
-      />
-      <div className="relative mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px] lg:px-12">
-        <a
-          href={page === "home" ? "#top" : pathFor("home", locale)}
-          aria-label={a11y.home}
-          className="inline-flex min-h-11 items-center font-serif text-xl tracking-[0.28em] text-ivory transition-colors duration-150 hover:text-champagne"
-        >
-          ROLLA
-        </a>
-
-        <nav aria-label={a11y.mainNav} className="hidden xl:block">
-          <ul className="flex items-center gap-8">
-            {links.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={href(link.id)}
-                  className="label link-underline py-1 text-ivory/70 transition-colors duration-150 hover:text-ivory"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="flex items-center gap-5 sm:gap-6">
-          <LanguageSwitcher locale={locale} alternates={alternates} label={a11y.languageSwitch} />
+      >
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 border-b border-ivory/[0.08] bg-noir transition-opacity duration-300 ${
+            scrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <div className="relative mx-auto flex h-16 max-w-[1680px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px] lg:px-12">
           <a
-            href={href("contact")}
-            className="label pressable hidden h-10 items-center border border-ivory/25 px-4 text-ivory hover:border-ivory/60 sm:inline-flex"
+            href={page === "home" ? "#top" : pathFor("home", locale)}
+            aria-label={a11y.home}
+            className="inline-flex min-h-11 items-center font-serif text-xl tracking-[0.28em] text-ivory transition-colors duration-150 hover:text-champagne"
           >
-            {nav.book}
+            ROLLA
           </a>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-expanded={open}
-            aria-controls="site-menu"
-            className="label pressable flex h-11 items-center gap-3 text-ivory xl:hidden"
-          >
-            {a11y.openMenu}
-            <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
-              <span className="h-px w-full bg-ivory" />
-              <span className="h-px w-full bg-ivory" />
-            </span>
-          </button>
-        </div>
-      </div>
 
+          <nav aria-label={a11y.mainNav} className="hidden lg:block">
+            <ul className="flex items-center gap-8">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    aria-current={link.current ? "page" : undefined}
+                    className="label link-underline py-1 text-ivory/70 transition-colors duration-150 hover:text-ivory aria-[current=page]:text-ivory"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-5 sm:gap-6">
+            <LanguageSwitcher locale={locale} alternates={alternates} label={a11y.languageSwitch} />
+            <a
+              href={href("contact")}
+              className="label pressable hidden h-10 items-center border border-ivory/25 px-4 text-ivory hover:border-ivory/60 md:inline-flex"
+            >
+              {nav.cta}
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              className="label pressable flex h-11 items-center gap-3 text-ivory lg:hidden"
+            >
+              {a11y.openMenu}
+              <span aria-hidden="true" className="flex w-5 flex-col gap-[5px]">
+                <span className="h-px w-full bg-ivory" />
+                <span className="h-px w-full bg-ivory" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/*
+        Menu plein écran. Hors de l'en-tête : celui-ci est déplacé par une
+        transformation (masqué au défilement), ce qui en ferait le repère des
+        éléments en position fixe qu'il contient.
+      */}
       {open && (
         <div
           id="site-menu"
-          ref={menuRef}
           role="dialog"
           aria-modal="true"
           aria-label={a11y.mainNav}
-          className="fixed inset-0 z-50 flex flex-col bg-noir px-5 sm:px-8 xl:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-noir px-5 sm:px-8 lg:hidden"
         >
           <div className="flex h-16 items-center justify-between">
             <span className="font-serif text-xl tracking-[0.28em]">ROLLA</span>
@@ -166,13 +155,13 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
           </div>
           <nav aria-label={a11y.mainNav} className="flex flex-1 flex-col justify-center">
             <ul className="space-y-1">
-              {[...links, { id: "contact", label: nav.contact }].map((link) => (
-                <li key={link.id}>
+              {[...links, { href: href("contact"), label: nav.contact }].map((link, i) => (
+                <li key={link.href}>
                   <a
-                    data-menu-item
-                    href={href(link.id)}
+                    href={link.href}
                     onClick={() => setOpen(false)}
-                    className="display block py-2 text-4xl text-ivory transition-colors duration-150 hover:text-champagne sm:text-5xl"
+                    style={{ "--i": i } as CSSProperties}
+                    className="menu-item display block py-2 text-4xl text-ivory transition-colors duration-150 hover:text-champagne sm:text-5xl"
                   >
                     {link.label}
                   </a>
@@ -187,11 +176,11 @@ export function SiteHeader({ locale, page, alternates, nav, a11y }: Props) {
               onClick={() => setOpen(false)}
               className="label pressable inline-flex h-12 items-center bg-ivory px-5 text-noir"
             >
-              {nav.book}
+              {nav.cta}
             </a>
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

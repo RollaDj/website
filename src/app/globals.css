@@ -2,20 +2,22 @@
 
 /* ──────────────────────────────────────────────────────────────────────────
    ROLLA — système visuel
-   Noir de scène, texte ivoire, une seule couleur d'accent : le laiton de la
-   trompette (champagne). Le laiton marque ce qui est live ; tout le reste
-   reste neutre. Titres en Libre Caslon Display (la famille du logo), texte
-   en Archivo. Voir DESIGN.md.
+   Noir d'encre, ivoire chaud, une seule couleur d'accent : le laiton de la
+   trompette (champagne), qui marque ce qui est joué en direct. Une touche de
+   bleu nuit, réservée à Maison Bélier. Titres en Libre Caslon Display (la
+   famille du logo), texte en Archivo. Voir DESIGN.md.
    ────────────────────────────────────────────────────────────────────────── */
 
-/* Écran large (paysage) : les vidéos verticales sont présentées entières dans
-   un cadre 9:16 à droite, le texte à gauche. Sinon : plein cadre. */
-@custom-variant wide (@media (min-width: 1024px) and (min-aspect-ratio: 5/4));
-
-:root {
-  /* Cadre vidéo vertical : hauteur = écran − 8,5 rem (marges), largeur 9:16. */
-  --frame-w: calc((100svh - 8.5rem) * 0.5625);
-  --frame-right: 6vw;
+/* Séquence « Le live » pilotée par le défilement : écran large en paysage,
+   sur un appareil qui s'y prête. La classe .seq est posée sur <html> avant le
+   premier affichage (souris ou pavé tactile, animations non réduites, pas
+   d'économie de données) : la mise en page ne change donc jamais après coup. */
+@custom-variant seq {
+  @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+    :where(.seq) & {
+      @slot;
+    }
+  }
 }
 
 @theme {
@@ -27,6 +29,8 @@
   /* Laiton : l'unique accent. */
   --color-champagne: #c6ad86;
   --color-mist: #9a958c;
+  /* Bleu nuit : uniquement le bandeau Maison Bélier. */
+  --color-nuit: #0d1626;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-caslon), ui-serif, Georgia, serif;
@@ -126,28 +130,59 @@
   }
 }
 
-/* Masques SplitText (mots du live) : zone de découpe élargie pour ne pas
-   rogner les accents et les jambages. */
-.line-mask,
-.char-mask {
-  padding-top: 0.18em;
-  margin-top: -0.18em;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-.char-mask {
-  padding-inline: 0.06em;
-  margin-inline: -0.06em;
+/* Fenêtre vidéo (extraits avec le son) : plein écran, fond presque opaque. */
+dialog.clip {
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-noir) 92%, transparent);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  /* Défilement fluide pour les liens d'ancre, une fois la page chargée
+     (classe posée après l'événement load) : une arrivée directe sur
+     /fr#contact s'affiche tout de suite au bon endroit. */
+  html.smooth {
     scroll-behavior: smooth;
   }
 
-  /* Hero : invisible jusqu'au lancement de son entrée (filet de sécurité : 3,5 s). */
-  .js:not(.intro-done) [data-intro] {
-    opacity: 0;
+  /* Intro : une seule entrée, en transformations uniquement. Le texte et les
+     images sont visibles dès le premier affichage (rien n'attend le script). */
+  .hero-logo {
+    animation: hero-logo 1400ms var(--ease-out) both;
+  }
+  .hero-figure {
+    animation: hero-figure 1100ms var(--ease-out) both;
+  }
+  @keyframes hero-logo {
+    from {
+      transform: scale(1.035);
+    }
+  }
+  @keyframes hero-figure {
+    from {
+      transform: translate3d(0, 2.5%, 0);
+    }
+  }
+
+  /* Menu mobile : fondu et montée de 8 px, décalage de 40 ms par ligne. */
+  .menu-item {
+    animation: menu-item 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+  }
+
+  dialog.clip[open] {
+    animation: clip-in 220ms var(--ease-out);
+  }
+  @keyframes clip-in {
+    from {
+      opacity: 0;
+    }
   }
 }
 

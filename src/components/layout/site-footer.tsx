@@ -1,5 +1,4 @@
 import { EmailLink } from "@/components/ui/email-link";
-import { LogoDjRolla } from "@/components/ui/logo-dj-rolla";
 import { SocialLinks } from "@/components/ui/social-links";
 import { SITE } from "@/content/site";
 import type { Locale } from "@/i18n/config";
@@ -19,11 +18,9 @@ type Props = {
 export function SiteFooter({ locale, page, alternates, dict, year }: Props) {
   const href = (id: string) => (page === "home" ? `#${id}` : pathFor("home", locale, id));
   const links = [
-    { id: "experience", label: dict.nav.experience },
-    { id: "artist", label: dict.nav.artist },
-    { id: "formats", label: dict.nav.formats },
-    { id: "performances", label: dict.nav.performances },
-    { id: "bookings", label: dict.nav.bookings },
+    { id: "live", label: dict.nav.live },
+    { id: "events", label: dict.nav.events },
+    { id: "story", label: dict.nav.story },
     { id: "contact", label: dict.nav.contact },
   ];
 
@@ -31,7 +28,8 @@ export function SiteFooter({ locale, page, alternates, dict, year }: Props) {
     <footer className="border-t border-ivory/[0.08] bg-noir px-5 pt-20 sm:px-8 lg:px-12 lg:pt-24">
       <div className="mx-auto grid max-w-[1680px] gap-12 sm:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <LogoDjRolla className="block h-auto w-32 text-ivory" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- logo vectoriel (fichier autonome, chargé à l'approche) */}
+          <img src="/brand/logo-dj-rolla.svg" alt="DJ ROLLA" width={1156} height={789} loading="lazy" className="block h-auto w-32" />
           <p className="mt-8 text-ivory">{dict.footer.tagline}</p>
           <p className="mt-1 text-ivory/60">{dict.footer.basedIn}</p>
         </div>
@@ -50,7 +48,7 @@ export function SiteFooter({ locale, page, alternates, dict, year }: Props) {
                 href={pathFor("weddings", locale)}
                 className="inline-flex min-h-11 items-center text-ivory/80 transition-colors duration-150 hover:text-ivory"
               >
-                {dict.bookings.weddings.label}
+                {dict.nav.weddings}
               </a>
             </li>
           </ul>

@@ -21,11 +21,17 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html lang={locale} className={fontVariables} suppressHydrationWarning>
       <head>
-        {/* Hero : masqué jusqu'à son entrée (filet de sécurité : 3,5 s). */}
+        {/*
+          Avant le premier affichage : la séquence « Le live » pilotée par le
+          défilement n'est activée que sur un appareil qui s'y prête (souris ou
+          pavé tactile, animations non réduites, pas d'économie de données).
+          Voir la variante `seq` dans globals.css. Le défilement fluide des
+          liens d'ancre n'est activé qu'une fois la page chargée.
+        */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('intro-done')},3500)",
+              "try{var d=document.documentElement,c=navigator.connection;if(matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches&&!(c&&c.saveData))d.classList.add('seq');addEventListener('load',function(){setTimeout(function(){d.classList.add('smooth')},60)})}catch(e){}",
           }}
         />
       </head>

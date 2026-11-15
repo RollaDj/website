@@ -2,7 +2,7 @@
   "name": "rolla-website",
   "version": "0.1.0",
   "private": true,
-  "description": "ROLLA — site officiel (DJ & Trompette live). Next.js, TypeScript, Tailwind CSS.",
+  "description": "ROLLA — site officiel (DJ & trompette live). Next.js, TypeScript, Tailwind CSS.",
   "engines": {
     "node": "22.x"
   },
@@ -12,11 +12,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "encode-film": "bash scripts/encode-film.sh"
+    "prepare-media": "bash scripts/prepare-media.sh"
   },
   "dependencies": {
-    "@gsap/react": "2.1.2",
-    "gsap": "3.15.0",
     "next": "16.4.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"

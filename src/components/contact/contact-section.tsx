@@ -1,6 +1,5 @@
 import { EmailLink } from "@/components/ui/email-link";
-import { SocialLinks } from "@/components/ui/social-links";
-import { SITE } from "@/content/site";
+import { INSTAGRAM, SITE } from "@/content/site";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { pathFor } from "@/i18n/routes";
@@ -16,6 +15,10 @@ type Props = {
   defaultEventType?: EventType;
 };
 
+const DIRECT_LINK =
+  "inline-flex min-h-11 items-center font-serif text-2xl text-ivory underline decoration-ivory/30 transition-colors duration-150 hover:text-champagne hover:decoration-champagne sm:text-[1.75rem]";
+
+/** 5 · CONTACT — formulaire court, et deux accès directs : e-mail et Instagram. */
 export function ContactSection({ locale, dict, title, text, defaultEventType }: Props) {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative border-t border-ivory/[0.08] bg-noir">
@@ -26,19 +29,26 @@ export function ContactSection({ locale, dict, title, text, defaultEventType }: 
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ivory/75">{text ?? dict.contact.text}</p>
 
-          <div className="mt-12 space-y-10">
-            <div>
-              <p className="text-ivory/60">{dict.contact.direct}</p>
-              <EmailLink
-                user={SITE.email.user}
-                domain={SITE.email.domain}
-                className="mt-1 inline-flex min-h-11 items-center font-serif text-2xl text-ivory underline decoration-ivory/30 transition-colors duration-150 hover:text-champagne hover:decoration-champagne sm:text-3xl"
-              />
-            </div>
-            <div>
-              <p className="mb-2 text-ivory/60">{dict.contact.follow}</p>
-              <SocialLinks newTabLabel={dict.a11y.newTab} />
-            </div>
+          {/* Accès directs : e-mail et Instagram */}
+          <div className="mt-12">
+            <p className="text-ivory/60">{dict.contact.direct}</p>
+            <dl className="mt-3 border-b border-ivory/[0.08]">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-ivory/[0.08] py-3">
+                <dt className="label text-ivory/60">{dict.contact.email}</dt>
+                <dd>
+                  <EmailLink user={SITE.email.user} domain={SITE.email.domain} className={DIRECT_LINK} />
+                </dd>
+              </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 border-t border-ivory/[0.08] py-3">
+                <dt className="label text-ivory/60">{dict.contact.instagram}</dt>
+                <dd>
+                  <a href={INSTAGRAM.href} target="_blank" rel="noopener noreferrer" className={DIRECT_LINK}>
+                    {INSTAGRAM.handle}
+                    <span className="sr-only"> {dict.a11y.newTab}</span>
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
 

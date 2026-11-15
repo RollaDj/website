@@ -69,6 +69,15 @@ function FormBody({ locale, form: t, privacyHref, defaultEventType, onReset }: P
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
   }, []);
 
+  // Après un envoi refusé, React réinitialise le formulaire : les champs texte
+  // reprennent les valeurs renvoyées par le serveur, mais pas la liste
+  // déroulante. On lui rend le type d'événement choisi.
+  useEffect(() => {
+    const type = state.values?.eventType;
+    const select = formRef.current?.elements.namedItem("eventType") as HTMLSelectElement | null;
+    if (select && type) select.value = type;
+  }, [state]);
+
   // Annonce et met en vue le résultat de l'envoi.
   useEffect(() => {
     if (state.status !== "idle" && state.status !== "invalid") {

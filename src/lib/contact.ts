@@ -2,7 +2,7 @@
  * Formulaire de contact : champs, règles de validation (partagées entre le
  * navigateur et le serveur) et format du message envoyé.
  */
-export const EVENT_TYPES = ["club", "corporate", "private", "wedding", "other"] as const;
+export const EVENT_TYPES = ["wedding", "corporate", "private", "club", "other"] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
 export const CONTACT_FIELDS = ["name", "email", "eventType", "date", "location", "message"] as const;
@@ -48,10 +48,10 @@ export function validateContact(v: ContactValues): ContactErrors {
 }
 
 const EVENT_LABELS: Record<EventType, string> = {
-  club: "Club / Festival",
-  corporate: "Événement de marque / Luxe",
-  private: "Événement privé",
   wedding: "Mariage",
+  corporate: "Événement d’entreprise",
+  private: "Soirée privée",
+  club: "Club, festival ou programmation",
   other: "Autre",
 };
 

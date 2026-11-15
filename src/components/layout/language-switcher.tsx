@@ -41,11 +41,11 @@ export function LanguageSwitcher({ locale, alternates, label, className = "" }: 
               href={alternates[l]}
               hrefLang={l}
               lang={l}
-              aria-label={label}
               onClick={(e) => onSwitch(e, l)}
-              className="inline-flex min-h-11 items-center text-ivory/50 transition-colors duration-150 hover:text-ivory"
+              className="-mx-2.5 inline-flex min-h-11 min-w-11 items-center justify-center px-2.5 text-ivory/50 transition-colors duration-150 hover:text-ivory"
             >
               {l.toUpperCase()}
+              <span className="sr-only">, {label}</span>
             </a>
           )}
         </span>

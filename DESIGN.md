@@ -8,18 +8,26 @@ taste-skill, impeccable, unslop et celles d’Emil Kowalski. Le contenu factuel
 ## Direction
 
 - **Ce que c’est** : ROLLA, DJ et trompettiste basé à Lyon, engagé pour des
-  clubs, des marques, des soirées privées et des mariages.
-- **Caractère** : cuivré, nocturne, direct.
-- **Monde** : la scène de nuit et le laiton de la trompette. Fond noir de
-  scène, texte ivoire, une seule couleur : le laiton.
+  mariages, des événements d’entreprise, des soirées privées, des clubs et
+  des programmations.
+- **Caractère** : cuivré, nocturne, direct. La précision d’une campagne de
+  mode, l’énergie d’une piste de danse.
+- **Monde** : la scène de nuit et le laiton de la trompette. Fond noir
+  d’encre, texte ivoire chaud, une seule couleur d’accent : le laiton. Une
+  touche de bleu nuit, pour Maison Bélier seulement.
+- **Cinq temps** : intro, le live, les événements, le parcours, le contact.
 - **Moments** (là où la page se permet le mouvement et la richesse) :
-  1. le hero : le logo DJ ROLLA pleine largeur, ROLLA détouré devant ;
-  2. « Le live » : la vidéo trompette synchronisée au défilement ;
-  3. « Photos en live » : la galerie horizontale.
+  1. l’intro : le logo DJ ROLLA pleine largeur, ROLLA détouré devant ;
+  2. « Le live » : la séquence trompette → platines → salle, pilotée par le
+     défilement sur ordinateur.
   Tout le reste est calme.
-- **Signature** : le laiton marque ce qui est live, et seulement ça
-  (« La trompette », « DJ et trompette », le titre des avis). Jamais en
+- **Signature** : le laiton marque ce qui est joué en direct, et seulement
+  ça (« La trompette », « DJ et trompette live », le filet qui s’épaissit
+  quand la trompette entre dans le set, le titre des avis). Jamais en
   décoration.
+- **Composition** : asymétrique. Les photos gardent leurs proportions
+  d’origine et alternent plans serrés (le geste, la trompette, les platines)
+  et plans de salle ; un seul cadrage plein cadre, avant les références.
 
 ## Couleurs
 
@@ -32,6 +40,7 @@ taste-skill, impeccable, unslop et celles d’Emil Kowalski. Le contenu factuel
 | Texte secondaire | ivory à 75 % |
 | Texte discret (méta) | ivory à 55–60 % |
 | Accent unique | `champagne` (laiton) #C6AD86 |
+| Bandeau Maison Bélier, et lui seul | `nuit` #0D1626 |
 | Filets | ivory à 8 % |
 
 Pas de dégradé de couleur, de halo, de lueur ni de grain. Les seuls dégradés
@@ -60,16 +69,22 @@ sont du noir vers le transparent, pour la lisibilité du texte sur image.
 ## Mouvement
 
 - Courbe unique pour l’interface : `--ease-out` cubic-bezier(0.23, 1, 0.32, 1).
-- Survol 150–200 ms (couleur, filet, flèche qui glisse de 2 px, photo à
-  1,03 dans son cadre, carte-lien qui monte de 2 px). Pression : `scale(0.97)`
-  (utilitaire `pressable`). Le survol n’existe que sur les appareils à souris.
-- Une seule entrée au chargement (hero), puis rien ne bouge avec le
-  défilement en dehors des deux moments épinglés. Pas d’apparition au
-  défilement, pas de parallaxe, pas de défilement lissé, pas de boucle
-  décorative.
+- Aucune bibliothèque d’animation.
+- Survol 150–200 ms (couleur, filet, flèche qui glisse de 2 px, affiche vidéo
+  à 1,03 dans son cadre). Pression : `scale(0.97)` (utilitaire `pressable`).
+- Une seule entrée au chargement (intro), en transformations uniquement : le
+  texte et les images sont visibles dès le premier affichage, rien n’attend
+  le script.
+- « Le live » : sur ordinateur, le défilement fait avancer la vidéo et
+  change le temps affiché (fondu et glissement de 24 px, 500 ms). Défilement
+  natif, jamais détourné. Sur téléphone : un montage en boucle muette.
+- Pas d’apparition au défilement, pas de parallaxe, pas de défilement lissé.
+  Les liens d’ancre défilent en douceur une fois la page chargée ; une
+  arrivée directe sur une ancre s’affiche tout de suite au bon endroit.
 - Menu mobile : fondu et montée de 8 px, 320 ms, décalage de 40 ms.
-- Animations réduites : tout est statique et visible ; les moments deviennent
-  des mises en page fixes.
+- Le son ne démarre jamais seul : uniquement au clic sur un bouton qui le dit.
+- Animations réduites : tout est statique et visible ; aucune vidéo n’est
+  téléchargée.
 
 ## Surfaces du navigateur
 
@@ -83,4 +98,5 @@ Sur-titres et numéros de section ; capitales espacées ; titres en slogans,
 en questions ou en « quand X rencontre Y » ; dégradés de couleur, halos,
 grain, verre décoratif ; glyphes Unicode à la place d’icônes (les icônes sont
 des SVG tracés, 16 px, trait 1,5) ; légendes sous les photos ; filtres sur les
-photos ; apparitions au défilement et parallaxe.
+photos ; apparitions au défilement et parallaxe ; formules creuses
+(« expérience inoubliable ») ; références ou chiffres non confirmés.

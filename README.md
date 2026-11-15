@@ -1,9 +1,8 @@
 # ROLLA — nouveau site officiel
 
-Site de **ROLLA**, DJ & trompettiste basé à Lyon, en France et à l’international.
-Direction artistique cinématographique et minimaliste : noir profond, blanc
-cassé, anthracite, accent champagne. Le site est bilingue FR / EN et intègre
-une expérience vidéo synchronisée au défilement.
+Site de **ROLLA**, DJ et trompettiste basé à Lyon. Site d’artiste bilingue
+FR / EN : noir d’encre, ivoire chaud, le laiton de la trompette pour ce qui
+est joué en direct, et une touche de bleu nuit pour Maison Bélier.
 
 > Le site actuel **rolladj.com** n’est pas modifié. Ses fichiers (`index.html`,
 > `og-image (2).jpg`) restent à la racine du dépôt à titre de référence, ne
@@ -30,10 +29,13 @@ npm run dev            # http://localhost:3000 → /fr ou /en
 
 - **Next.js 16** (App Router, Cache Components, Turbopack) + **TypeScript**
 - **Tailwind CSS 4** — thème dans `src/app/globals.css`
-- **GSAP 3.15 + ScrollTrigger + SplitText** (`@gsap/react`) — l’entrée du hero
-  et les deux moments au défilement ; défilement natif (pas de lissage)
+- **Aucune bibliothèque d’animation** : l’entrée du hero et le menu sont en
+  CSS, la séquence au défilement tient en un écouteur de défilement passif
+  (`src/components/home/live.tsx`). Le JavaScript côté navigateur se limite à
+  React et à cinq petits îlots : hero vidéo, séquence, fenêtre vidéo,
+  formulaire, en-tête.
 - Titres en **Libre Caslon Display** (la famille du logo), textes en
-  **Archivo**, auto-hébergés via `next/font`
+  **Archivo**, auto-hébergés via `next/font` (jeu latin)
 - Système visuel documenté dans **`DESIGN.md`**
 - Cible de déploiement : **Vercel**
 
@@ -45,42 +47,77 @@ npm run dev            # http://localhost:3000 → /fr ou /en
 | Mariages | `/fr/mariage` | `/en/weddings` |
 | Mentions légales & confidentialité | `/fr/mentions-legales` | `/en/legal-notice` |
 
-Accueil, dans l’ordre : Hero → Le live (vidéo au défilement) → Biographie →
-Photos en live → Formats → Vidéos → Références → Événements → Demande de
-réservation.
+L’accueil tient en cinq temps :
+
+1. **Intro** (`#top`) — ROLLA détouré devant son logo, « ROLLA — DJ &
+   trompette live », une vignette de lui aux platines, deux actions.
+2. **Le live** (`#live`) — la trompette en gros plan, ROLLA derrière les
+   platines, la salle ; un extrait de 30 s à regarder avec le son, à la demande.
+3. **Événements** (`#events`) — mariages, événements d’entreprise, soirées
+   privées, clubs et programmation ; du cocktail au dancefloor ; trois
+   formats ; Maison Bélier ; références.
+4. **Parcours** (`#story`) — une photo et le récit de ROLLA, à la première
+   personne.
+5. **Contact** (`#contact`) — formulaire court, e-mail et Instagram.
 
 ## Où modifier quoi (sans toucher aux composants)
 
 | Quoi | Fichier |
 | --- | --- |
 | **Tous les textes** (menus, boutons, formulaires, métadonnées SEO) | `src/i18n/dictionaries/fr.ts` et `en.ts` |
-| **Vidéos et photos** + statut de chaque média | `src/content/media.ts` |
-| E-mail, réseaux sociaux, références « Trusted by » | `src/content/site.ts` |
+| **Vidéos et photos**, et l’emplacement de la photo d’enfance | `src/content/media.ts` |
+| E-mail, réseaux sociaux, styles joués, **références** | `src/content/site.ts` |
 | Avis (page Mariages) | `src/content/testimonials.ts` |
 | Adresses des pages dans chaque langue | `src/i18n/routes.ts` |
 
 `en.ts` est typé à partir de `fr.ts` : une traduction manquante fait échouer
 `npm run typecheck`.
 
-## Médias : ce qui est provisoire
+## Contenus : d’où vient chaque information
 
-Chaque média porte un statut dans `src/content/media.ts`. Tant que
-`SHOW_MEDIA_TAGS = true`, une étiquette discrète le signale sur le site.
+Rien n’est inventé. Les textes s’appuient sur trois sources fournies :
 
-| Emplacement | État actuel | À fournir |
+- le **Press Kit 2026** (formats, prestations, styles, références, « Lyon ·
+  France · Europe », « mixe depuis 2010 », « originaire du Nord de la France ») ;
+- le **Winter 2027 Press Kit** (progression du set, du cocktail au dancefloor ;
+  français et anglais) ;
+- le **site actuel** (Amiens, installation à Lyon en 2022, reprise de la
+  trompette en 2025, avis Mariages.net) et le **brief** (famille de
+  musiciens, conservatoire, Maison Bélier cofondée avec Elisa).
+
+**Références** (`src/content/site.ts`) : la liste du press kit 2026, dans ses
+trois groupes. Chaque référence peut recevoir un `role` (ce que ROLLA y a
+fait), affiché à côté du nom ; seul le warm-up de Mosimann est renseigné, car
+c’est le seul rôle que le press kit précise. « Warm-up Mosimann » et
+« Courchevel » y sont deux lignes distinctes : elles le restent ici, tant que
+le lien entre les deux n’est pas confirmé.
+
+## Médias
+
+Tous les médias sont de vrais médias de ROLLA (dossier Drive « website »).
+Aucune image générée, aucune vidéo fictive.
+
+| Emplacement | Média | Fichiers |
 | --- | --- | --- |
-| Hero | ✅ **Définitif** : ROLLA **détouré** (fond transparent), montage de `5.mp4` (arrivée, lunettes) + `4.mp4` (trompette, en boucle) | — |
-| The Experience (scroll) | ✅ **Définitif** : `4.mp4` (dossier Drive « Vidéos Hero ») — ROLLA à la trompette. 4K vertical → 1080×1920 (scrub) + 120 images 720×1280 (mobile) | Plus tard, éventuellement : un plan DJ pour « THE RHYTHM » |
-| Portrait « The Artist » | ✅ **Définitif** : photo HD du dossier Drive « Photos » (tapis rouge, trompette) | — |
-| Photos en live (galerie) | ✅ **Définitif** : 7 photos HD du dossier Drive (scène, invités, altitude, platines, piste) | — |
-| Visuels des 3 formats | ✅ **Définitif** : photos HD du dossier Drive (platines, trompette en cabine, duo avec saxophone) | — |
-| Vidéos | 3 vrais extraits du site actuel (720 px, filigrane Instagram sur l’un d’eux) + **3 emplacements réservés**, visibles seulement tant que `SHOW_MEDIA_TAGS = true` | Extraits clubs/hôtels, événement de marque, musiciens invités |
-| Événements & réservations | ✅ **Définitif** : une photo HD par contexte (projecteurs, scène, invités) | — |
-| Page Mariages | ✅ **Définitif** : en-tête et bandeau de 3 photos HD du dossier Drive | — |
-| Image de partage (`public/og-image.jpg`) | Capture du hero avec la vraie vidéo | — |
+| Intro | ROLLA **détouré** (fond transparent), montage de `5.mp4` + `4.mp4` | `public/media/hero/` |
+| Intro, vignette | ROLLA aux platines | `src/assets/photos/rolla-platines-fenetres.jpg` |
+| Le live, séquence | Plans de `ROLLA_reel_v2.mp4` : pistons de la trompette → platines → piste de danse | `public/media/live/sequence.mp4`, `montage-mobile.mp4`, `chapter-1…3.jpg` |
+| Le live, extrait avec le son | `ROLLA_reel_v2.mp4` entier (30 s) | `public/media/live/reel*.mp4` |
+| Événements | Une photo par contexte, photo de ROLLA et Elisa, bandeau plein cadre | `src/assets/photos/` |
+| Maison Bélier | `maisonbelier.mp4` (47 s), avec le son à la demande | `public/media/maison-belier/` |
+| Parcours | Portrait | `src/assets/photos/rolla-tapis-rouge.jpg` |
+| Parcours, **photo d’enfance** | **Emplacement réservé** : `childhoodPhoto = null` dans `src/content/media.ts` | à fournir |
+| Page Mariages | En-tête, trois photos, le film de 30 s | idem |
 
-Aucune vidéo fictive n’est utilisée : le hero et la séquence au scroll
-utilisent les vraies vidéos de ROLLA.
+**Emplacement réservé.** Tant que `childhoodPhoto` vaut `null`, un cadre en
+pointillés le signale dans la section Parcours pendant la préparation du
+site ; il disparaît de lui-même dès que le site est ouvert à l’indexation
+(`ALLOW_INDEXING=true`). Pour ajouter la photo : la déposer dans
+`src/assets/photos/`, l’importer dans `media.ts` et remplacer `null`.
+
+**Bande-son.** L’extrait de 30 s et la présentation Maison Bélier sont
+diffusés avec leur bande-son d’origine. Vérifier que les droits de la
+musique couvrent une diffusion sur le site.
 
 ### Logo
 
@@ -93,123 +130,88 @@ toute taille.
   Le « DJ » et chaque lettre de « ROLLA » sont des éléments séparés, ce qui
   permet de les animer.
 
-### Hero détouré
+### Intro : ROLLA détouré devant son logo
 
-ROLLA apparaît en grand, sans fond, **devant** le logo DJ ROLLA centré : sa
-silhouette passe devant le cœur du logo, ce qui crée un effet de profondeur à
-la manière d’une couverture de magazine. Sous le logo, le titre en clair
-(« DJ et trompettiste, basé à Lyon »), une phrase et deux actions.
-
-Le logo occupe **toute la largeur** de la page (aux marges près). Sur
-ordinateur, il est plus haut que l’écran : le bas du D et du J passe sous le
-texte, dans le dégradé sombre. Sa largeur n’est réduite que sur les écrans
-peu hauts par rapport à leur largeur (par exemple un portable 1280 × 720 :
-87 % de la largeur), pour que la ligne « ROLLA » ne touche jamais le texte
-du bas.
+ROLLA apparaît en grand, sans fond, **devant** le logo DJ ROLLA qui occupe
+toute la largeur de la page. Sur ordinateur le logo est plus haut que
+l’écran : le bas du D et du J passe sous le texte, dans le dégradé sombre.
 
 - **Détourage** : [Robust Video Matting](https://github.com/PeterL1n/RobustVideoMatting)
-  (modèle ResNet-50), image par image, avec continuité temporelle (pas de
-  scintillement). La trompette est conservée. À l’intérieur de la
-  silhouette, ce sont les couleurs d’origine.
-- **Montage** : arrivée face caméra et mise des lunettes (5.mp4, 5 s), raccord
-  fondu où la silhouette de la trompette part de la même taille et de la même
-  position, puis boucle à la trompette (4.mp4) dont la fin se fond dans le
-  début. L’introduction n’est jouée qu’une fois.
+  (ResNet-50), image par image. À l’intérieur de la silhouette, ce sont les
+  couleurs d’origine.
 - **Format** : vidéo H.264 « côte à côte » (couleur à gauche, transparence à
-  droite) recomposée en WebGL par `src/components/ui/cutout-video.tsx`. Ce
-  format fonctionne sur tous les navigateurs, Safari et iPhone compris, ce que
-  ne permet pas une vidéo WebM transparente. Une image WebP transparente
-  s’affiche avant la lecture, ou à la place de la vidéo si les animations sont
-  réduites.
+  droite) recomposée en WebGL par `src/components/ui/cutout-video.tsx`
+  (Safari et iPhone compris).
+- **Chargement** : l’image détourée est dans le HTML (720 px de large sur
+  téléphone, 1080 px sinon) et s’affiche tout de suite. La vidéo n’est
+  demandée qu’une fois la page chargée.
+- **Garde-fou** : le coût de rendu des premières images est mesuré. S’il
+  dépasse 12 ms par image (pas d’accélération graphique, appareil modeste),
+  la vidéo est abandonnée avant d’avoir été montrée et l’image fixe prend sa
+  place. Même repli si les animations sont réduites ou si l’économie de
+  données est activée.
 
 ### Photos
 
 Les photos viennent du dossier Drive « Photos ». Elles sont exportées dans
-`src/assets/photos/` en sRGB, **sans métadonnées** (les coordonnées GPS des
-photos d’iPhone sont retirées), aux proportions d’origine, côté le plus long
-limité à 2 400 px (2 880 px pour l’en-tête Mariages). Next.js sert ensuite
-des versions AVIF/WebP à la bonne taille. Les noms de fichiers sont neutres,
-les photos n’ont pas de légende et leurs textes alternatifs ne décrivent que
-ce qu’elles montrent : aucun lieu, client ou invité n’est nommé. L’image
-générée du dossier (« ChatGPT Image… ») n’est pas utilisée.
-
-Les photos sont en couleur, sans filtre : l’interface reste neutre (noir,
-ivoire, un seul accent) pour leur laisser la couleur.
-
-- **Photos en live** (accueil, après la biographie) : galerie horizontale. Sur
-  ordinateur, la section reste en place et les photos défilent au rythme du
-  défilement, avec une ligne de progression. Sur mobile, tablette ou si les
-  animations sont réduites : bande à faire glisser (ou flèches du clavier).
-- **Événements** : une photo par carte ; la carte monte de 2 px et la photo
-  s’agrandit légèrement au survol.
-- **Page Mariages** : en-tête photo, puis trois photos sous le déroulé.
+`src/assets/photos/` en sRGB, **sans métadonnées** (les coordonnées GPS sont
+retirées), aux proportions d’origine. Next.js sert des versions AVIF/WebP à
+la bonne taille. Elles sont montrées dans leurs proportions d’origine, sans
+filtre ; seul le bandeau plein cadre est recadré. Les textes alternatifs ne
+décrivent que ce que montre la photo : aucun lieu, client ou invité n’est
+nommé. L’image générée du dossier (« ChatGPT Image… ») n’est pas utilisée.
 
 Pour changer une photo : remplacer le fichier dans `src/assets/photos/` (ou
 en ajouter un et l’importer), puis ajuster l’entrée correspondante dans
 `src/content/media.ts` (texte alternatif FR/EN, `focus` pour le cadrage).
 
-### Vidéos verticales
-
-Les vidéos 9:16 gardent leurs proportions :
-
-- **Écran large (paysage)** : vidéo entière dans un cadre 9:16 à droite, sans
-  aucun recadrage. Le texte est à gauche, sur un fond d’ambiance flouté. Le
-  hero et la séquence au scroll partagent le même cadre, d’où une continuité
-  visuelle.
-- **Écran en hauteur (mobile, tablette)** : vidéo en plein cadre. Seuls les
-  bords latéraux sont légèrement rognés sur les téléphones plus allongés que
-  9:16.
-- Le script choisit la mise en page selon `orientation` dans
-  `src/content/media.ts`. Une future vidéo horizontale s’affichera en plein
-  écran sur ordinateur.
-
-### Remplacer les vidéos
+### Préparer les vidéos
 
 ```bash
-# Vidéo du hero (lue une fois, puis arrêtée sur la dernière image)
-./scripts/prepare-media.sh hero 5.mp4
+# Séquence « Le live » : trois chapitres (trompette ; platines ; salle),
+# chaque plan « début-fin » en secondes dans le film source
+./scripts/prepare-media.sh sequence ROLLA_reel_v2.mp4 \
+  "0.96-1.88,8.56-9.52,20.00-20.48;14.28-15.24,20.96-21.88;3.80-6.64,16.20-17.12"
 
-# Séquence synchronisée au scroll (version mobile séparée facultative)
-./scripts/prepare-media.sh experience 4.mp4
+# Extrait à regarder avec le son : <vidéo> <dossier/nom> <instant de l’affiche> [largeur] [crf]
+./scripts/prepare-media.sh clip ROLLA_reel_v2.mp4 live/reel 12.8 720 28
+./scripts/prepare-media.sh clip maisonbelier.mp4 maison-belier/presentation 7.1 540 29
 ```
 
-Le script (ffmpeg) respecte les proportions et la cadence d’origine, ne
-recadre pas, n’agrandit jamais et retire le son. Il produit :
+Le script (ffmpeg) respecte les proportions et la cadence d’origine et
+n’agrandit jamais. `sequence` produit la vidéo de la séquence (une image-clé
+toutes les 4 images, sans son, pour un positionnement image par image), le
+montage léger pour téléphone, l’affiche et une image fixe par chapitre ; il
+affiche les repères (`cues`) à reporter dans `liveSequence`
+(`src/content/media.ts`). `clip` produit la version ordinateur, la version
+téléphone (480 px) et l’affiche.
 
-- pour le hero : une version ordinateur (côté le plus long ≤ 1920 px), une
-  version mobile (≤ 1280 px), la première et la dernière image ;
-- pour le scroll : une vidéo optimisée pour le scrubbing (une image-clé
-  toutes les 4 images, sans B-frames ; les vidéos de caméra n’en ont qu’une
-  toutes les 2 s environ) ;
-- pour le mobile : une séquence de 120 images WebP, plus fluide que la vidéo
-  sur téléphone ;
-- l’image fixe affichée en mode « animations réduites ».
+## « Le live » : la séquence pilotée par le défilement
 
-Ensuite, dans `src/content/media.ts` :
+Composant : `src/components/home/live.tsx`. Un seul balisage, trois
+présentations :
 
-1. passer `status` à `"final"` ;
-2. reporter le nombre et la taille des images mobile ;
-3. ajuster `cues`, c’est-à-dire les moments (de 0 à 1) où apparaissent
-   RHYTHM / TRUMPET / ENERGY, pour les caler sur les images.
+- **Ordinateur** (écran large en paysage, souris ou pavé tactile, animations
+  autorisées, pas d’économie de données) : la section reste à l’écran pendant
+  trois hauteurs d’écran (`position: sticky`) et la position de défilement
+  donne l’image affichée et le temps en cours. Le défilement reste natif : on
+  avance, on recule, on passe à son rythme. La vidéo (5,4 Mo) n’est
+  téléchargée que lorsque la section entre à l’écran ; le texte n’en dépend
+  jamais.
+- **Téléphone et tablette** : une image de couverture, puis le même montage,
+  léger (0,9 Mo), en boucle muette, chargé et lu seulement quand il est à
+  l’écran.
+- **Animations réduites ou économie de données** : image fixe et les trois
+  temps illustrés ; aucune vidéo n’est téléchargée.
 
-Pour les galeries, déposer les vidéos dans `public/media/performances/` et les
-déclarer dans `performances` (même fichier).
+La décision est prise avant le premier affichage (classe `seq` posée sur
+`<html>` par un script en ligne, variante `seq:` dans `globals.css`) : la mise
+en page ne change jamais après coup.
 
-## L’expérience synchronisée au scroll
-
-Composant : `src/components/home/experience.tsx`.
-
-- La section est épinglée pendant 4 hauteurs d’écran (GSAP ScrollTrigger,
-  `scrub`). La progression du scroll pilote l’image affichée. À l’arrêt du
-  scroll, l’image s’arrête ; en remontant, elle revient en arrière.
-- **Ordinateur** : vidéo chargée en mémoire (avec indicateur de progression),
-  puis positionnée image par image.
-- **Mobile / tactile** : séquence d’images dessinée sur `<canvas>`. Une image
-  sur six est chargée en priorité pour un aperçu immédiat.
-- Les trois mots apparaissent à des instants précis. Le cadre se referme
-  ensuite pour enchaîner sur la section suivante.
-- **Animations réduites** : version fixe et lisible, sans épinglage.
-- Aucun son automatique, nulle part.
+**Le son ne démarre jamais seul.** La séquence et le montage sont muets.
+L’extrait de 30 s et la présentation Maison Bélier s’ouvrent dans une fenêtre
+(`src/components/ui/clip.tsx`) et ne sont téléchargés qu’au clic sur
+« Regarder… avec le son » ; Échap ou « Fermer » arrête la lecture.
 
 ## Formulaire de contact
 
@@ -233,20 +235,36 @@ Pour l’activer :
 ## Bilingue & SEO
 
 - URL distinctes `/fr` et `/en`, avec des adresses traduites, des balises
-  `hreflang` et un `sitemap.xml` qui inclut les alternatives de langue.
-- Sélecteur FR / EN en haut à droite : il ouvre **la même page** dans l’autre
-  langue, garde la section en cours et mémorise le choix (cookie
-  `NEXT_LOCALE`).
+  `hreflang` (fr, en, x-default) et un `sitemap.xml` qui inclut les
+  alternatives de langue.
+- Sélecteur FR / EN : il ouvre **la même page** dans l’autre langue, garde la
+  section en cours et mémorise le choix (cookie `NEXT_LOCALE`).
 - `/` redirige selon, dans l’ordre : le choix mémorisé, la langue du
   navigateur, puis le français par défaut.
-- Métadonnées et Open Graph propres à chaque page et à chaque langue. Données
-  structurées : `MusicGroup` sur l’accueil, `Service` sur la page Mariages.
+- Titres et descriptions propres à chaque page et à chaque langue, autour de
+  « ROLLA, DJ et trompettiste à Lyon », des mariages et des événements
+  d’entreprise. Données structurées : `WebSite` + `MusicGroup` sur l’accueil
+  (nom, ville, styles, zone d’activité, profils officiels), `Service` sur la
+  page Mariages.
 - Redirections depuis d’anciennes adresses : `/index.html`, `/mariage`,
   `/weddings`, `/contact`… (`next.config.ts`). Les ancres de l’ancien site
-  (`#about`, `#services`, `#gallery`, `#testimonials`, `#contact`) mènent aux
-  nouvelles sections.
+  (`#about`, `#services`, `#gallery`, `#testimonials`, `#trusted`,
+  `#contact`) existent toujours et mènent aux nouvelles sections.
 - Une page dans la mauvaise langue (`/fr/weddings`) redirige vers la bonne
   adresse ; une adresse inconnue renvoie une vraie erreur 404 (`src/proxy.ts`).
+- Aucun outil de mesure d’audience n’est installé, donc aucun bandeau de
+  consentement : le seul cookie est celui de la langue.
+
+## Accessibilité
+
+- Contrastes : tout le texte sur fond uni est à 4,5:1 au moins.
+- Clavier : lien d’évitement, ordre logique, anneau de focus en laiton,
+  en-tête qui réapparaît dès qu’un de ses liens a le focus, menu et fenêtres
+  vidéo refermables par Échap, focus rendu au bouton d’origine.
+- Cibles tactiles de 44 px ; un seul `h1` par page ; niveaux de titres
+  continus ; textes alternatifs sur toutes les images.
+- Ce que montre la vidéo est aussi écrit : les trois temps du live sont du
+  texte, et chaque vidéo a un texte alternatif.
 
 ## Déploiement sur Vercel
 
@@ -266,9 +284,10 @@ seulement avec votre accord :
 
 ## À compléter avant la mise en ligne
 
-- [x] Vidéos du hero et de la séquence au scroll
-- [ ] Vidéos HD de la galerie « Performances » (tableau ci-dessus), puis `SHOW_MEDIA_TAGS = false`
+- [ ] Photo d’enfance (emplacement `childhoodPhoto`)
+- [ ] Références : rôle de ROLLA pour chaque nom, et lien Mosimann / Courchevel
+- [ ] Droits de la bande-son des deux vidéos diffusées avec le son
+- [ ] Adresse du site de Maison Bélier, s’il y en a une à lier
 - [ ] Mentions légales : éditeur, SIRET, adresse, directeur de publication
-- [ ] Configuration Resend (formulaire)
-- [ ] Relecture des textes FR / EN
-- [ ] Confirmation des chiffres repris du site actuel (300+ concerts, 5+ pays)
+- [ ] Configuration Resend (formulaire) : trois variables d’environnement
+- [ ] Relecture des textes FR / EN (le Parcours est à la première personne)

@@ -2,8 +2,8 @@ import Image from "next/image";
 
 import { ContactSection } from "@/components/contact/contact-section";
 import { ButtonLink, Arrow } from "@/components/ui/button-link";
-import { MediaTag } from "@/components/ui/media-tag";
-import { weddingsHeroMedia, weddingsPhotos } from "@/content/media";
+import { ClipCard } from "@/components/ui/clip";
+import { liveReel, weddingsHeroMedia, weddingsPhotos } from "@/content/media";
 import { WEDDING_TESTIMONIALS, WEDDING_TESTIMONIALS_SOURCE } from "@/content/testimonials";
 import { localeMeta, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -32,10 +32,9 @@ export function WeddingsPage({ locale, dict }: Props) {
       {/* En-tête : la photo, le titre en clair, une action */}
       <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-5 pb-10 pt-32 sm:px-8 lg:px-12 lg:pb-14">
         <div className="absolute inset-0 -z-10">
-          <Image src={media.image} alt={media.alt[locale]} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: media.focus }} />
+          <Image src={media.image} alt={media.alt[locale]} fill preload fetchPriority="high" sizes="100vw" className="object-cover" style={{ objectPosition: media.focus }} />
           <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/70 to-noir/20" />
         </div>
-        <MediaTag status={media.status} labels={dict.mediaTag} note={media.note} className="absolute right-5 top-20 sm:right-8 lg:right-12" />
         <div className="mx-auto grid w-full max-w-[1680px] gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <h1 className="display max-w-4xl text-[2.75rem] sm:text-6xl lg:text-[clamp(3.25rem,5vw,5rem)]">{t.title}</h1>
@@ -83,6 +82,26 @@ export function WeddingsPage({ locale, dict }: Props) {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Le film : un mariage, avec le son à la demande */}
+      <section aria-labelledby="film-title" className="border-t border-ivory/[0.08]">
+        <div className="mx-auto grid max-w-[1680px] gap-10 px-5 py-24 sm:px-8 md:grid-cols-12 md:items-center lg:px-12 lg:py-32">
+          <div className="md:col-span-6 lg:col-span-5">
+            <h2 id="film-title" className={H2}>
+              {t.filmTitle}
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-ivory/75">{t.filmText}</p>
+          </div>
+          <ClipCard
+            clip={liveReel}
+            alt={liveReel.alt[locale]}
+            watchLabel={t.filmWatch}
+            closeLabel={dict.clip.close}
+            secondsLabel={dict.clip.seconds}
+            className="mx-auto w-full max-w-[22rem] md:col-span-5 md:col-start-8 md:mr-0"
+          />
         </div>
       </section>
 
