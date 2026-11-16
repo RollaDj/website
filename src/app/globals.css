@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   ROLLA — système visuel
+   Noir d'encre, ivoire chaud, une seule couleur d'accent : le laiton de la
+   trompette (champagne), qui marque ce qui est joué en direct. Une touche de
+   bleu nuit, réservée à Maison Bélier. Titres en Libre Caslon Display (la
+   famille du logo), texte en Archivo. Voir DESIGN.md.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Séquence « Le live » pilotée par le défilement : écran large en paysage,
+   sur un appareil qui s'y prête. La classe .seq est posée sur <html> avant le
+   premier affichage (souris ou pavé tactile, animations non réduites, pas
+   d'économie de données) : la mise en page ne change donc jamais après coup. */
+@custom-variant seq {
+  @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+    :where(.seq) & {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --color-noir: #0b0b0b;
+  /* Surface surélevée (cartes, champs), rampe chaude très peu saturée. */
+  --color-raised: #161513;
+  --color-anthracite: #252525;
+  --color-ivory: #f5f2eb;
+  /* Laiton : l'unique accent. */
+  --color-champagne: #c6ad86;
+  --color-mist: #9a958c;
+  /* Bleu nuit : uniquement le bandeau Maison Bélier. */
+  --color-nuit: #0d1626;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-caslon), ui-serif, Georgia, serif;
+
+  /* Une seule courbe pour l'interface (ease-out marqué), une pour les
+     mouvements à l'écran. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-noir);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: color-mix(in srgb, var(--color-ivory) 22%, transparent) var(--color-noir);
+    accent-color: var(--color-champagne);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--color-noir);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--color-champagne);
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-noir);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  /* Les ancres atterrissent sous l'en-tête fixe. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Champs de date : icône de calendrier claire sur fond sombre. */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.9);
+    opacity: 0.6;
+  }
+}
+
+/* Titres : la famille du logo, en casse normale, une seule graisse. */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Libellés d'interface (navigation, boutons, méta) : casse normale. */
+@utility label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Lien souligné qui se dessine au survol. */
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 280ms var(--ease-out);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* Élément pressable : léger enfoncement au clic. */
+@utility pressable {
+  transition-property: transform, background-color, border-color, color;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Fenêtre vidéo (extraits avec le son) : plein écran, fond presque opaque. */
+dialog.clip {
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--color-noir) 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Défilement fluide pour les liens d'ancre, une fois la page chargée
+     (classe posée après l'événement load) : une arrivée directe sur
+     /fr#contact s'affiche tout de suite au bon endroit. */
+  html.smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Intro : une seule entrée, en transformations uniquement. Le texte et les
+     images sont visibles dès le premier affichage (rien n'attend le script). */
+  .hero-logo {
+    animation: hero-logo 1400ms var(--ease-out) both;
+  }
+  .hero-figure {
+    animation: hero-figure 1100ms var(--ease-out) both;
+  }
+  @keyframes hero-logo {
+    from {
+      transform: scale(1.035);
+    }
+  }
+  @keyframes hero-figure {
+    from {
+      transform: translate3d(0, 2.5%, 0);
+    }
+  }
+
+  /* Menu mobile : fondu et montée de 8 px, décalage de 40 ms par ligne. */
+  .menu-item {
+    animation: menu-item 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  @keyframes menu-item {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+    }
+  }
+
+  dialog.clip[open] {
+    animation: clip-in 220ms var(--ease-out);
+  }
+  @keyframes clip-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
