@@ -123,8 +123,8 @@ export function Events({ locale, copy, clip }: Props) {
         </div>
       </div>
 
-      {/* Maison Bélier : la seule touche de bleu nuit du site */}
-      <div className="mt-24 bg-nuit lg:mt-32">
+      {/* Maison Bélier : la seule touche d’aubergine du site */}
+      <div className="mt-24 bg-aubergine lg:mt-32">
         <div className="mx-auto grid max-w-[1680px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:items-center lg:px-12 lg:py-28">
           <div className="lg:col-span-5">
             <h3 className="display text-4xl sm:text-5xl lg:text-[clamp(2.75rem,3.6vw,4rem)]">{copy.maison.title}</h3>

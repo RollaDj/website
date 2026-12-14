@@ -3,8 +3,8 @@
 /* ──────────────────────────────────────────────────────────────────────────
    ROLLA — système visuel
    Noir d'encre, ivoire chaud, une seule couleur d'accent : le laiton de la
-   trompette (champagne), qui marque ce qui est joué en direct. Une touche de
-   bleu nuit, réservée à Maison Bélier. Titres en Libre Caslon Display (la
+   trompette (champagne), qui marque ce qui est joué en direct. Une touche
+   d’aubergine, réservée à Maison Bélier. Titres en Libre Caslon Display (la
    famille du logo), texte en Archivo. Voir DESIGN.md.
    ────────────────────────────────────────────────────────────────────────── */
 
@@ -29,8 +29,9 @@
   /* Laiton : l'unique accent. */
   --color-champagne: #c6ad86;
   --color-mist: #9a958c;
-  /* Bleu nuit : uniquement le bandeau Maison Bélier. */
-  --color-nuit: #0d1626;
+  /* Aubergine (couleur signature choisie le 30/11/2026) : uniquement le
+     bandeau Maison Bélier. */
+  --color-aubergine: #35172f;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-caslon), ui-serif, Georgia, serif;

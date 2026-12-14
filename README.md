@@ -2,7 +2,7 @@
 
 Site de **ROLLA**, DJ et trompettiste basé à Lyon. Site d’artiste bilingue
 FR / EN : noir d’encre, ivoire chaud, le laiton de la trompette pour ce qui
-est joué en direct, et une touche de bleu nuit pour Maison Bélier.
+est joué en direct, et une touche d’aubergine pour Maison Bélier.
 
 > Le site actuel **rolladj.com** n’est pas modifié. Ses fichiers (`index.html`,
 > `og-image (2).jpg`) restent à la racine du dépôt à titre de référence, ne

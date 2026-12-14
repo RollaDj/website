@@ -14,7 +14,7 @@ taste-skill, impeccable, unslop et celles d’Emil Kowalski. Le contenu factuel
   mode, l’énergie d’une piste de danse.
 - **Monde** : la scène de nuit et le laiton de la trompette. Fond noir
   d’encre, texte ivoire chaud, une seule couleur d’accent : le laiton. Une
-  touche de bleu nuit, pour Maison Bélier seulement.
+  touche d’aubergine, pour Maison Bélier seulement.
 - **Cinq temps** : intro, le live, les événements, le parcours, le contact.
 - **Moments** (là où la page se permet le mouvement et la richesse) :
   1. l’intro : le logo DJ ROLLA pleine largeur, ROLLA détouré devant ;
@@ -40,7 +40,7 @@ taste-skill, impeccable, unslop et celles d’Emil Kowalski. Le contenu factuel
 | Texte secondaire | ivory à 75 % |
 | Texte discret (méta) | ivory à 55–60 % |
 | Accent unique | `champagne` (laiton) #C6AD86 |
-| Bandeau Maison Bélier, et lui seul | `nuit` #0D1626 |
+| Bandeau Maison Bélier, et lui seul | `aubergine` #35172F |
 | Filets | ivory à 8 % |
 
 Pas de dégradé de couleur, de halo, de lueur ni de grain. Les seuls dégradés
